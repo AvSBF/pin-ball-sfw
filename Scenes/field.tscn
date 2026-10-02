@@ -1,0 +1,1241 @@
+[gd_scene format=3 uid="uid://b5weiegw4o5xr"]
+
+[ext_resource type="Texture2D" uid="uid://t85x0b2ilb40" path="res://Sprites/peg.svg" id="1_8juqs"]
+[ext_resource type="Texture2D" uid="uid://bt2mrlan8yl34" path="res://Sprites/wall.svg" id="1_s2mji"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/wall.tscn" id="3_fir65"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/wall_semicircle.tscn" id="5_xvgtc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbyqf"]
+size = Vector2(3000, 12000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1lr2"]
+size = Vector2(3000, 12000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fir65"]
+size = Vector2(7950, 3000)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8juqs"]
+radius = 30.0
+
+[node name="Field" type="Node2D" unique_id=259575263]
+
+[node name="Walls" type="Node2D" parent="." unique_id=1083802854]
+
+[node name="Wall Left" type="StaticBody2D" parent="Walls" unique_id=1518216774]
+position = Vector2(-2475, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall Left" unique_id=955698825]
+shape = SubResource("RectangleShape2D_bbyqf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Wall Left" unique_id=1918963652]
+texture_repeat = 2
+texture = ExtResource("1_s2mji")
+region_enabled = true
+region_rect = Rect2(0, 0, 3000, 12000)
+
+[node name="Wall Right" type="StaticBody2D" parent="Walls" unique_id=1779065517]
+position = Vector2(2475, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall Right" unique_id=1479798036]
+shape = SubResource("RectangleShape2D_s1lr2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Wall Right" unique_id=1252896483]
+texture_repeat = 2
+texture = ExtResource("1_s2mji")
+region_enabled = true
+region_rect = Rect2(0, 0, 3000, 12000)
+
+[node name="Wall Bottom" type="StaticBody2D" parent="Walls" unique_id=790299271]
+position = Vector2(0, 3100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall Bottom" unique_id=1133410570]
+shape = SubResource("RectangleShape2D_fir65")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Wall Bottom" unique_id=1108740698]
+texture_repeat = 2
+texture = ExtResource("1_s2mji")
+region_enabled = true
+region_rect = Rect2(0, 0, 7950, 3000)
+
+[node name="Elements" type="Node2D" parent="." unique_id=1689724565]
+
+[node name="Wall" type="StaticBody2D" parent="Elements" unique_id=284422018 instance=ExtResource("3_fir65")]
+position = Vector2(-600, 5200)
+
+[node name="Wall Semicircle" type="StaticBody2D" parent="Elements" unique_id=156137267 instance=ExtResource("5_xvgtc")]
+position = Vector2(600, 5200)
+
+[node name="Section 1" type="Node2D" parent="." unique_id=338020632]
+
+[node name="Row 1" type="Node2D" parent="Section 1" unique_id=1094940815]
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 1" unique_id=154104910]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg" unique_id=753937951]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg" unique_id=1463817333]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 1" unique_id=534687601]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg2" unique_id=909464199]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg2" unique_id=345431038]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 1" unique_id=462614286]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg3" unique_id=1180793099]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg3" unique_id=210524124]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 1" unique_id=1767541975]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg4" unique_id=139459513]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg4" unique_id=1974175050]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 1" unique_id=1772881906]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg5" unique_id=1613214444]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg5" unique_id=230049682]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 1" unique_id=278117911]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg6" unique_id=396466678]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg6" unique_id=1215692294]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 1" unique_id=739193541]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg7" unique_id=1693320788]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg7" unique_id=309079157]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 1" unique_id=1325093459]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg8" unique_id=1604428198]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg8" unique_id=678682900]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 1" unique_id=144376927]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg9" unique_id=140557381]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg9" unique_id=1544187003]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 1" unique_id=51773339]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg10" unique_id=102887606]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg10" unique_id=1066636630]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 1" unique_id=1737694734]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 1/Peg11" unique_id=2081866235]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 1/Peg11" unique_id=966236124]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 2" type="Node2D" parent="Section 1" unique_id=185418109]
+position = Vector2(75, 150)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 2" unique_id=336258422]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg" unique_id=1766786017]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg" unique_id=1286916677]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg12" type="StaticBody2D" parent="Section 1/Row 2" unique_id=744691049]
+position = Vector2(-900, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg12" unique_id=1619535134]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg12" unique_id=1005924894]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 2" unique_id=24663624]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg2" unique_id=390861979]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg2" unique_id=427562268]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 2" unique_id=281699687]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg3" unique_id=690009893]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg3" unique_id=720787904]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 2" unique_id=295312625]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg4" unique_id=831437800]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg4" unique_id=652058512]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 2" unique_id=67162861]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg5" unique_id=1669737721]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg5" unique_id=2090041963]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 2" unique_id=1811136972]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg6" unique_id=1984914298]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg6" unique_id=766274817]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 2" unique_id=1405386678]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg7" unique_id=1249580512]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg7" unique_id=1271054644]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 2" unique_id=2081320586]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg8" unique_id=1140304464]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg8" unique_id=1634316262]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 2" unique_id=1680146158]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg9" unique_id=1927797272]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg9" unique_id=1070877208]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 2" unique_id=1790068018]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg10" unique_id=216269577]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg10" unique_id=71695957]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 2" unique_id=327144888]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 2/Peg11" unique_id=1444647661]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 2/Peg11" unique_id=2136755908]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 3" type="Node2D" parent="Section 1" unique_id=1797670140]
+position = Vector2(0, 300)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 3" unique_id=1107662192]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg" unique_id=2020420527]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg" unique_id=1719354792]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 3" unique_id=1743161591]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg2" unique_id=881013833]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg2" unique_id=1417451534]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 3" unique_id=1763421738]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg3" unique_id=1329684819]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg3" unique_id=1926997238]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 3" unique_id=182102826]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg4" unique_id=1899002072]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg4" unique_id=1534159152]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 3" unique_id=883468916]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg5" unique_id=742975472]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg5" unique_id=1452856232]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 3" unique_id=1895250267]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg6" unique_id=2055823704]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg6" unique_id=1010819848]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 3" unique_id=470742141]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg7" unique_id=323880471]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg7" unique_id=368984574]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 3" unique_id=809193172]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg8" unique_id=860733828]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg8" unique_id=273963442]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 3" unique_id=1205060011]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg9" unique_id=685005411]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg9" unique_id=1427708529]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 3" unique_id=713021886]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg10" unique_id=1779298548]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg10" unique_id=858977177]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 3" unique_id=1896456072]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 3/Peg11" unique_id=433496812]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 3/Peg11" unique_id=1550706477]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 4" type="Node2D" parent="Section 1" unique_id=1127739727]
+position = Vector2(75, 450)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1696658967]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg" unique_id=70909456]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg" unique_id=117356176]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg12" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1639968557]
+position = Vector2(-900, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg12" unique_id=657521685]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg12" unique_id=1498125540]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1201624657]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg2" unique_id=1814084763]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg2" unique_id=61773323]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1219165787]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg3" unique_id=1336400967]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg3" unique_id=1325020582]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1860557387]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg4" unique_id=1871294767]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg4" unique_id=903084274]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 4" unique_id=2111493775]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg5" unique_id=1559722024]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg5" unique_id=1030770046]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1107193782]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg6" unique_id=1771283126]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg6" unique_id=320754376]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1022129952]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg7" unique_id=321262692]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg7" unique_id=1740918293]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 4" unique_id=793533991]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg8" unique_id=1811017735]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg8" unique_id=2016142311]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 4" unique_id=1473639503]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg9" unique_id=1702258972]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg9" unique_id=1843974497]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 4" unique_id=964043173]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg10" unique_id=1290903492]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg10" unique_id=1037165673]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 4" unique_id=131114481]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 4/Peg11" unique_id=1255445028]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 4/Peg11" unique_id=1498961185]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 5" type="Node2D" parent="Section 1" unique_id=2068225182]
+position = Vector2(0, 600)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 5" unique_id=329328248]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg" unique_id=817125359]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg" unique_id=389911090]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 5" unique_id=1395625289]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg2" unique_id=429416905]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg2" unique_id=1049999264]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 5" unique_id=574770722]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg3" unique_id=912096755]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg3" unique_id=927700671]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 5" unique_id=1013322259]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg4" unique_id=1263543066]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg4" unique_id=1388676038]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 5" unique_id=1766937149]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg5" unique_id=1225573930]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg5" unique_id=780788183]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 5" unique_id=885797126]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg6" unique_id=1283094602]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg6" unique_id=2116463272]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 5" unique_id=1734516566]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg7" unique_id=1041381481]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg7" unique_id=460366601]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 5" unique_id=377680051]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg8" unique_id=1381437405]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg8" unique_id=367511933]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 5" unique_id=1187996924]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg9" unique_id=123468311]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg9" unique_id=334598383]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 5" unique_id=241479554]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg10" unique_id=1534158803]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg10" unique_id=1271268700]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 5" unique_id=1891992416]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 5/Peg11" unique_id=1041665292]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 5/Peg11" unique_id=1792858082]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 6" type="Node2D" parent="Section 1" unique_id=1070168805]
+position = Vector2(75, 750)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 6" unique_id=592596732]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg" unique_id=464634465]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg" unique_id=1343858480]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg12" type="StaticBody2D" parent="Section 1/Row 6" unique_id=1354545760]
+position = Vector2(-900, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg12" unique_id=696252950]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg12" unique_id=1956744314]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 6" unique_id=1985056610]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg2" unique_id=350327211]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg2" unique_id=1442882332]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 6" unique_id=1966725658]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg3" unique_id=671767251]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg3" unique_id=1714907666]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 6" unique_id=716653295]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg4" unique_id=497103487]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg4" unique_id=649164354]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 6" unique_id=1647301125]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg5" unique_id=258339301]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg5" unique_id=1823872243]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 6" unique_id=390572744]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg6" unique_id=110743443]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg6" unique_id=2089128143]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 6" unique_id=1783340371]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg7" unique_id=37794565]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg7" unique_id=2024511759]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 6" unique_id=384938718]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg8" unique_id=1975746592]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg8" unique_id=145789955]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 6" unique_id=301865960]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg9" unique_id=1000464971]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg9" unique_id=1824910922]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 6" unique_id=2039764343]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg10" unique_id=2036645530]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg10" unique_id=1684755401]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 6" unique_id=904982378]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 6/Peg11" unique_id=1450309680]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 6/Peg11" unique_id=217462317]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 7" type="Node2D" parent="Section 1" unique_id=1727865285]
+position = Vector2(0, 900)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 7" unique_id=1747724180]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg" unique_id=861168985]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg" unique_id=1298301232]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 7" unique_id=566037569]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg2" unique_id=134606621]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg2" unique_id=301291182]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 7" unique_id=94929544]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg3" unique_id=694085062]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg3" unique_id=483779783]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 7" unique_id=2027709049]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg4" unique_id=1890028587]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg4" unique_id=2080410629]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 7" unique_id=1135372537]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg5" unique_id=108886915]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg5" unique_id=2008892038]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 7" unique_id=752693073]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg6" unique_id=492527349]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg6" unique_id=860401626]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 7" unique_id=1508969970]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg7" unique_id=1590265738]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg7" unique_id=1029495423]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 7" unique_id=393959337]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg8" unique_id=1198748933]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg8" unique_id=1047234756]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 7" unique_id=1125563510]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg9" unique_id=2004607644]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg9" unique_id=1822120923]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 7" unique_id=781147855]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg10" unique_id=1474941395]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg10" unique_id=1920701552]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 7" unique_id=832892778]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 7/Peg11" unique_id=407733074]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 7/Peg11" unique_id=747845588]
+texture = ExtResource("1_8juqs")
+
+[node name="Row 8" type="Node2D" parent="Section 1" unique_id=1720079325]
+position = Vector2(75, 1050)
+
+[node name="Peg" type="StaticBody2D" parent="Section 1/Row 8" unique_id=972566121]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg" unique_id=685762335]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg" unique_id=1237427099]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg12" type="StaticBody2D" parent="Section 1/Row 8" unique_id=1222412120]
+position = Vector2(-900, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg12" unique_id=1553494046]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg12" unique_id=1358692089]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 1/Row 8" unique_id=639184136]
+position = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg2" unique_id=42420163]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg2" unique_id=432023942]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 1/Row 8" unique_id=1527969403]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg3" unique_id=1457077850]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg3" unique_id=1601345823]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 1/Row 8" unique_id=463132274]
+position = Vector2(450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg4" unique_id=799021260]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg4" unique_id=1501440753]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 1/Row 8" unique_id=863439353]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg5" unique_id=1705909686]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg5" unique_id=2130978619]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 1/Row 8" unique_id=1252478715]
+position = Vector2(750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg6" unique_id=780419147]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg6" unique_id=1111150738]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 1/Row 8" unique_id=1461948292]
+position = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg7" unique_id=864546167]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg7" unique_id=1503878955]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 1/Row 8" unique_id=457002902]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg8" unique_id=1618450223]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg8" unique_id=623788246]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 1/Row 8" unique_id=933613961]
+position = Vector2(-450, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg9" unique_id=98452525]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg9" unique_id=1367864871]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 1/Row 8" unique_id=1070263547]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg10" unique_id=956925283]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg10" unique_id=573879933]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 1/Row 8" unique_id=65229092]
+position = Vector2(-750, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 1/Row 8/Peg11" unique_id=1197734101]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 1/Row 8/Peg11" unique_id=381755666]
+texture = ExtResource("1_8juqs")
+
+[node name="Section 2" type="Node2D" parent="." unique_id=475580048]
+
+[node name="Wall" type="StaticBody2D" parent="Section 2" unique_id=1242288888 instance=ExtResource("3_fir65")]
+position = Vector2(-775, -1125)
+rotation = 0.7853982
+
+[node name="Wall2" type="StaticBody2D" parent="Section 2" unique_id=1336820383 instance=ExtResource("3_fir65")]
+position = Vector2(775, -1125)
+rotation = -0.7853982
+
+[node name="Wall3" type="StaticBody2D" parent="Section 2" unique_id=499785878 instance=ExtResource("3_fir65")]
+position = Vector2(-775, -725)
+rotation = -0.7853982
+
+[node name="Wall4" type="StaticBody2D" parent="Section 2" unique_id=567918711 instance=ExtResource("3_fir65")]
+position = Vector2(775, -725)
+rotation = 0.7853982
+
+[node name="Wall5" type="StaticBody2D" parent="Section 2" unique_id=423171350 instance=ExtResource("3_fir65")]
+position = Vector2(900, -1550)
+rotation = 2.6179938
+
+[node name="Wall6" type="StaticBody2D" parent="Section 2" unique_id=1118792611 instance=ExtResource("3_fir65")]
+position = Vector2(-900, -1550)
+rotation = -2.6179938
+
+[node name="Pegs" type="Node2D" parent="Section 2" unique_id=1041717668]
+
+[node name="Peg" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1269269288]
+position = Vector2(0, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg" unique_id=1053449717]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg" unique_id=387754221]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1116456730]
+position = Vector2(-150, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg2" unique_id=52942471]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg2" unique_id=688993339]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Pegs" unique_id=963409167]
+position = Vector2(-300, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg3" unique_id=342851169]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg3" unique_id=1650826117]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Pegs" unique_id=771745631]
+position = Vector2(-450, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg4" unique_id=1362858239]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg4" unique_id=555470446]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1511551109]
+position = Vector2(150, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg5" unique_id=708087791]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg5" unique_id=400562670]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Pegs" unique_id=983018308]
+position = Vector2(300, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg6" unique_id=305805382]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg6" unique_id=784328754]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Pegs" unique_id=92639815]
+position = Vector2(450, -975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg7" unique_id=1144722464]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg7" unique_id=1516082726]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1673339223]
+position = Vector2(375, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg8" unique_id=584963891]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg8" unique_id=281304771]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Pegs" unique_id=2108339586]
+position = Vector2(225, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg9" unique_id=155791428]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg9" unique_id=1731554268]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1327934204]
+position = Vector2(75, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg10" unique_id=1627507835]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg10" unique_id=1853891251]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1689676251]
+position = Vector2(-75, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg11" unique_id=427211347]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg11" unique_id=688834201]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg12" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1515696662]
+position = Vector2(-225, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg12" unique_id=957583479]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg12" unique_id=1813757565]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg13" type="StaticBody2D" parent="Section 2/Pegs" unique_id=836058086]
+position = Vector2(-375, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg13" unique_id=345738497]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg13" unique_id=1162884407]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg14" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1237322891]
+position = Vector2(-525, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg14" unique_id=1168063016]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg14" unique_id=1372964207]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg15" type="StaticBody2D" parent="Section 2/Pegs" unique_id=82126430]
+position = Vector2(-600, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg15" unique_id=1642633260]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg15" unique_id=1830703291]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg16" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1424990532]
+position = Vector2(-450, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg16" unique_id=382191639]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg16" unique_id=1679081676]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg17" type="StaticBody2D" parent="Section 2/Pegs" unique_id=423025140]
+position = Vector2(-300, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg17" unique_id=1199744570]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg17" unique_id=396949635]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg18" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1828112212]
+position = Vector2(-150, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg18" unique_id=389765554]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg18" unique_id=758776229]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg19" type="StaticBody2D" parent="Section 2/Pegs" unique_id=142363945]
+position = Vector2(0, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg19" unique_id=1873851548]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg19" unique_id=1739236347]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg20" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1534131208]
+position = Vector2(150, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg20" unique_id=1809772148]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg20" unique_id=1817299007]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg21" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1400817952]
+position = Vector2(300, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg21" unique_id=1101731820]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg21" unique_id=575490754]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg22" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1597007556]
+position = Vector2(450, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg22" unique_id=139374572]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg22" unique_id=1923585932]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg23" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1460267913]
+position = Vector2(525, -1125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg23" unique_id=1582363680]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg23" unique_id=1061079864]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg25" type="StaticBody2D" parent="Section 2/Pegs" unique_id=346765348]
+position = Vector2(375, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg25" unique_id=1366335635]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg25" unique_id=1822495102]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg26" type="StaticBody2D" parent="Section 2/Pegs" unique_id=153027751]
+position = Vector2(225, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg26" unique_id=1954580671]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg26" unique_id=1685958860]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg27" type="StaticBody2D" parent="Section 2/Pegs" unique_id=184410608]
+position = Vector2(75, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg27" unique_id=798764703]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg27" unique_id=1086225706]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg28" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1230386388]
+position = Vector2(-75, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg28" unique_id=1839047407]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg28" unique_id=802507727]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg29" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1116219998]
+position = Vector2(-225, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg29" unique_id=771385611]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg29" unique_id=1687907898]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg30" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1821628156]
+position = Vector2(-375, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg30" unique_id=984593788]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg30" unique_id=1671986244]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg31" type="StaticBody2D" parent="Section 2/Pegs" unique_id=29207812]
+position = Vector2(-525, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg31" unique_id=1186917190]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg31" unique_id=428504157]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg32" type="StaticBody2D" parent="Section 2/Pegs" unique_id=1343037700]
+position = Vector2(525, -1425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg32" unique_id=133167281]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg32" unique_id=986955017]
+texture = ExtResource("1_8juqs")
+
+[node name="Peg24" type="StaticBody2D" parent="Section 2/Pegs" unique_id=550489432]
+position = Vector2(600, -1275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Pegs/Peg24" unique_id=1465282348]
+shape = SubResource("CircleShape2D_8juqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Section 2/Pegs/Peg24" unique_id=1885641662]
+texture = ExtResource("1_8juqs")
+
+[node name="Wall Semicircle" type="StaticBody2D" parent="Section 2" unique_id=650577891 instance=ExtResource("5_xvgtc")]
+position = Vector2(-525, -425)
+rotation = 1.0471976
+outer_radius = 225.0
+
+[node name="Wall Semicircle2" type="StaticBody2D" parent="Section 2" unique_id=1246812307 instance=ExtResource("5_xvgtc")]
+position = Vector2(525, -425)
+rotation = -1.0471976
+outer_radius = 225.0
+
+[node name="Wall Semicircle3" type="StaticBody2D" parent="Section 2" unique_id=101321915 instance=ExtResource("5_xvgtc")]
+position = Vector2(0, -650)
+outer_radius = 225.0

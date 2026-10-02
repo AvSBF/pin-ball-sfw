@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#323a49"/>
+      <stop offset="0.5" stop-color="#2a3140"/>
+      <stop offset="1" stop-color="#232936"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="#161a22"/>
+  <rect x="1" y="1" width="62" height="62" fill="url(#plate)"/>
+  <path d="M1 1 H63" stroke="#3d4658" stroke-width="1"/>
+  <path d="M1 1 V63" stroke="#3d4658" stroke-width="1"/>
+  <path d="M63 2 V63" stroke="#12151c" stroke-width="1"/>
+  <path d="M2 63 H63" stroke="#12151c" stroke-width="1"/>
+  <g fill="#12151c">
+    <circle cx="8" cy="8" r="2.2"/>
+    <circle cx="56" cy="8" r="2.2"/>
+    <circle cx="8" cy="56" r="2.2"/>
+    <circle cx="56" cy="56" r="2.2"/>
+  </g>
+  <g fill="#4b556b">
+    <circle cx="7.4" cy="7.4" r="0.8"/>
+    <circle cx="55.4" cy="7.4" r="0.8"/>
+    <circle cx="7.4" cy="55.4" r="0.8"/>
+    <circle cx="55.4" cy="55.4" r="0.8"/>
+  </g>
+</svg>

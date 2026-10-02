@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="body" cx="0.38" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#e6ebf2"/>
+      <stop offset="0.7" stop-color="#aab4c3"/>
+      <stop offset="1" stop-color="#66707f"/>
+    </radialGradient>
+    <radialGradient id="gloss" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bounce" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#body)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#2f3642" stroke-opacity="0.35" stroke-width="2"/>
+  <ellipse cx="22" cy="18" rx="9" ry="6.5" fill="url(#gloss)" transform="rotate(-25 22 18)"/>
+  <ellipse cx="36" cy="46" rx="12" ry="6" fill="url(#bounce)"/>
+</svg>
