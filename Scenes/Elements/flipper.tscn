@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://jauckp6fiqi7" path="res://Scripts/flipper.gd" id="1_baci1"]
+[ext_resource type="Texture2D" uid="uid://cngj763edv5d2" path="res://Sprites/flipper.svg" id="2_7a6fo"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4a67g"]
+radius = 18.0
+height = 180.0
+
+[node name="Flipper" type="AnimatableBody2D" unique_id=31294208]
+script = ExtResource("1_baci1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1146034324]
+position = Vector2(90, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4a67g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=143802922]
+position = Vector2(90, 0)
+texture = ExtResource("2_7a6fo")

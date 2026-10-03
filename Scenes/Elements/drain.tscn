@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://jc2cvxkxflvk" path="res://Scripts/drain.gd" id="1_ldwtd"]
+[ext_resource type="Texture2D" uid="uid://c6xj6ppk4t3on" path="res://Sprites/drain.svg" id="2_vlph1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84pwr"]
+size = Vector2(260, 90)
+
+[node name="Drain" type="Area2D" unique_id=612936136]
+script = ExtResource("1_ldwtd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=866941207]
+shape = SubResource("RectangleShape2D_84pwr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1989624429]
+texture = ExtResource("2_vlph1")

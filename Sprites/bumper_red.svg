@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="ring" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#e8ecf3"/>
+      <stop offset="1" stop-color="#9aa4b5"/>
+    </radialGradient>
+    <radialGradient id="body" cx="0.38" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ff8a80"/>
+      <stop offset="0.45" stop-color="#ef4136"/>
+      <stop offset="1" stop-color="#a31515"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="59.5" fill="#141820"/>
+  <circle cx="60" cy="60" r="58" fill="url(#ring)"/>
+  <circle cx="60" cy="60" r="49" fill="#141820"/>
+  <circle cx="60" cy="60" r="47.5" fill="url(#body)"/>
+  <path d="M60,36 L65.64,52.23 L82.83,52.58 L69.13,62.97 L74.11,79.42 L60,69.6 L45.89,79.42 L50.87,62.97 L37.17,52.58 L54.36,52.23 Z" fill="#ffffff"/>
+  <ellipse cx="42" cy="38" rx="13" ry="9" fill="#ffffff" opacity="0.25" transform="rotate(-25 42 38)"/>
+</svg>

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://g38cavurnph3" path="res://Scripts/rotator.gd" id="1_o8e8v"]
+[ext_resource type="Texture2D" uid="uid://bt2mrlan8yl34" path="res://Sprites/wall.svg" id="2_6w1i4"]
+[ext_resource type="Texture2D" uid="uid://t85x0b2ilb40" path="res://Sprites/peg.svg" id="3_pe22p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5kq6"]
+size = Vector2(700, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6j60"]
+size = Vector2(700, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oyl3k"]
+radius = 45.0
+
+[node name="Spinner" type="AnimatableBody2D" unique_id=2048722331]
+script = ExtResource("1_o8e8v")
+
+[node name="Bar A" type="CollisionShape2D" parent="." unique_id=199525189]
+shape = SubResource("RectangleShape2D_q5kq6")
+
+[node name="Bar A Sprite" type="Sprite2D" parent="." unique_id=1489396502]
+texture_repeat = 2
+texture = ExtResource("2_6w1i4")
+region_enabled = true
+region_rect = Rect2(0, 0, 700, 48)
+
+[node name="Bar B" type="CollisionShape2D" parent="." unique_id=1959387679]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_s6j60")
+
+[node name="Bar B Sprite" type="Sprite2D" parent="." unique_id=190394949]
+texture_repeat = 2
+rotation = 1.5707964
+texture = ExtResource("2_6w1i4")
+region_enabled = true
+region_rect = Rect2(0, 0, 700, 48)
+
+[node name="Hub" type="CollisionShape2D" parent="." unique_id=1689616101]
+shape = SubResource("CircleShape2D_oyl3k")
+
+[node name="Hub Sprite" type="Sprite2D" parent="." unique_id=1642791398]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_pe22p")

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b4d4ga0d16e3n" path="res://Scripts/bumper.gd" id="1_4boyo"]
+[ext_resource type="Texture2D" uid="uid://bda0c3j76rl6b" path="res://Sprites/bumper_green.svg" id="2_y7upq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n852y"]
+radius = 35.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5bmcl"]
+radius = 52.0
+
+[node name="MiniBumper" type="StaticBody2D" unique_id=1744981207]
+script = ExtResource("1_4boyo")
+kick_force = 420.0
+
+[node name="Core" type="CollisionShape2D" parent="." unique_id=1459875289]
+shape = SubResource("CircleShape2D_n852y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=245831547]
+texture = ExtResource("2_y7upq")
+
+[node name="KickZone" type="Area2D" parent="." unique_id=1597260574]
+
+[node name="Shape" type="CollisionShape2D" parent="KickZone" unique_id=1409831655]
+shape = SubResource("CircleShape2D_5bmcl")

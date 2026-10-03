@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://in0v5lj4xpmg" path="res://Scripts/target.gd" id="1_cv568"]
+[ext_resource type="Texture2D" uid="uid://cswx8y8b4oiby" path="res://Sprites/target.svg" id="2_1fkiv"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_378aw"]
+friction = 0.1
+bounce = 0.9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ytnf"]
+radius = 38.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_weaae"]
+radius = 52.0
+
+[node name="Target" type="StaticBody2D" unique_id=694821948]
+physics_material_override = SubResource("PhysicsMaterial_378aw")
+script = ExtResource("1_cv568")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2111797621]
+shape = SubResource("CircleShape2D_8ytnf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2056363363]
+texture = ExtResource("2_1fkiv")
+
+[node name="HitZone" type="Area2D" parent="." unique_id=1645210796]
+
+[node name="Shape" type="CollisionShape2D" parent="HitZone" unique_id=62984661]
+shape = SubResource("CircleShape2D_weaae")

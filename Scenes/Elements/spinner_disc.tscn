@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://g38cavurnph3" path="res://Scripts/rotator.gd" id="1_o1xhs"]
+[ext_resource type="Texture2D" uid="uid://bqywmpfr3q27u" path="res://Sprites/spinner_disc.svg" id="2_32w3h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_stlil"]
+radius = 70.0
+
+[node name="SpinnerDisc" type="AnimatableBody2D" unique_id=189933877]
+script = ExtResource("1_o1xhs")
+rotation_speed = 60.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779202036]
+shape = SubResource("CircleShape2D_stlil")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1878143164]
+texture = ExtResource("2_32w3h")

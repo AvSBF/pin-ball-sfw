@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c4ujcbpf7kl8p" path="res://Scripts/spinner_plate.gd" id="1_0cd1e"]
+[ext_resource type="Texture2D" uid="uid://bqywmpfr3q27u" path="res://Sprites/spinner_disc.svg" id="2_ldggp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p1u2j"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vg7nd"]
+radius = 66.0
+
+[node name="SpinnerPlate" type="AnimatableBody2D" unique_id=908512480]
+script = ExtResource("1_0cd1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=936912512]
+shape = SubResource("CircleShape2D_p1u2j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1109577733]
+scale = Vector2(0.71428573, 0.71428573)
+texture = ExtResource("2_ldggp")
+
+[node name="HitZone" type="Area2D" parent="." unique_id=272061461]
+
+[node name="Shape" type="CollisionShape2D" parent="HitZone" unique_id=580778619]
+shape = SubResource("CircleShape2D_vg7nd")

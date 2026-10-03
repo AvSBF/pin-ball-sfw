@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://g38cavurnph3" path="res://Scripts/rotator.gd" id="1_ku5s0"]
+[ext_resource type="Texture2D" uid="uid://t85x0b2ilb40" path="res://Sprites/peg.svg" id="2_5y7v4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6dvu1"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lhxf3"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_exs7c"]
+radius = 45.0
+
+[node name="Orbit Spinner" type="AnimatableBody2D" unique_id=2011777777]
+script = ExtResource("1_ku5s0")
+
+[node name="Peg" type="CollisionShape2D" parent="." unique_id=690475004]
+position = Vector2(175, 0)
+shape = SubResource("CircleShape2D_6dvu1")
+
+[node name="Peg Sprite" type="Sprite2D" parent="." unique_id=430626833]
+position = Vector2(175, 0)
+texture = ExtResource("2_5y7v4")
+
+[node name="Peg2" type="CollisionShape2D" parent="." unique_id=2095798291]
+position = Vector2(-175, 0)
+shape = SubResource("CircleShape2D_lhxf3")
+
+[node name="Peg2 Sprite" type="Sprite2D" parent="." unique_id=1455818236]
+position = Vector2(-175, 0)
+texture = ExtResource("2_5y7v4")
+
+[node name="Hub" type="CollisionShape2D" parent="." unique_id=1815428655]
+shape = SubResource("CircleShape2D_exs7c")
+
+[node name="Hub Sprite" type="Sprite2D" parent="." unique_id=157876948]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_5y7v4")
