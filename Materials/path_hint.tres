@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ckkeugl7iunm4"]
+
+[ext_resource type="Shader" uid="uid://bjquwty8mdjsv" path="res://Materials/path_hint.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/tile_size = 64.0
+shader_parameter/scroll_speed = 0.0

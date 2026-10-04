@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ce0d1"]
 size = Vector2(120, 70)
 
-[node name="BonusZone" type="Area2D" unique_id=1043156048]
+[node name="BonusZone" type="Area2D" groups=["bonus_zone"] unique_id=1043156048]
 script = ExtResource("1_lqdv7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1744021948]

@@ -1,10 +1,13 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Texture2D" uid="uid://bclcdqpju48h7" path="res://Sprites/ball_red.svg" id="1_ball"]
 [ext_resource type="Script" uid="uid://cv60bpotnffqq" path="res://Scripts/ball.gd" id="2_ball"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
 radius = 37.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_touch"]
+radius = 38.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
 friction = 0.1
@@ -13,10 +16,12 @@ bounce = 0.75
 [node name="Ball" type="RigidBody2D" groups=["player_ball"]]
 script = ExtResource("2_ball")
 physics_material_override = SubResource("PhysicsMaterial_ball")
-continuous_cd = true
+continuous_cd = 2
 gravity_scale = 4.0
 angular_damp = 1.5
 linear_damp = 0.15
+contact_monitor = true
+max_contacts_reported = 8
 can_sleep = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -24,3 +29,9 @@ texture = ExtResource("1_ball")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ball")
+
+[node name="TouchZone" type="Area2D" parent="."]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchZone"]
+shape = SubResource("CircleShape2D_touch")

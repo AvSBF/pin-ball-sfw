@@ -1,11 +1,17 @@
 @tool
 extends StaticBody2D
 
-const THICKNESS := 64.0
+const MIN_LENGTH := 16.0
+const MIN_THICKNESS := 8.0
 
-@export_range(64.0, 20000.0, 1.0, "or_greater", "suffix:px") var length := 600.0:
+@export_range(16.0, 20000.0, 1.0, "or_greater", "suffix:px") var length := 600.0:
 	set(value):
-		length = maxf(value, THICKNESS)
+		length = maxf(value, MIN_LENGTH)
+		_apply()
+
+@export_range(8.0, 2000.0, 1.0, "or_greater", "suffix:px") var thickness := 64.0:
+	set(value):
+		thickness = maxf(value, MIN_THICKNESS)
 		_apply()
 
 
@@ -20,7 +26,7 @@ func _apply() -> void:
 	var sprite := get_node_or_null("Sprite2D") as Sprite2D
 	if collision == null or sprite == null:
 		return
-	var size := Vector2(length, THICKNESS)
+	var size := Vector2(length, thickness)
 	var rectangle := collision.shape as RectangleShape2D
 	if rectangle == null or not rectangle.size.is_equal_approx(size):
 		var shape := RectangleShape2D.new()

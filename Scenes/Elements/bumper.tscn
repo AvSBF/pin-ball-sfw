@@ -9,7 +9,7 @@ radius = 60.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8bhf3"]
 radius = 88.0
 
-[node name="Bumper" type="StaticBody2D" unique_id=6146683]
+[node name="Bumper" type="StaticBody2D" groups=["bumper"] unique_id=6146683]
 script = ExtResource("1_uqe1l")
 kick_force = 650.0
 

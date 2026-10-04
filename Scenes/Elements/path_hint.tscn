@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cufgojsve05n7"]
+
+[ext_resource type="Material" uid="uid://ckkeugl7iunm4" path="res://Materials/path_hint.tres" id="1_3pg0t"]
+[ext_resource type="Texture2D" uid="uid://bvn6jaily7scp" path="res://Sprites/path_hint.svg" id="2_4waxd"]
+
+[node name="PathHint" type="Node2D" unique_id=683829977]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1188222720]
+texture_repeat = 2
+offset = Vector2(0, -32)
+material = ExtResource("1_3pg0t")
+scale = Vector2(2, 4)
+texture = ExtResource("2_4waxd")

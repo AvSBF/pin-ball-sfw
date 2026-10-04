@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ScoreRules" format=3 uid="uid://cfkdcavoy0iel"]
+
+[ext_resource type="Script" uid="uid://cgh3inotg3mh2" path="res://Scripts/score_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")

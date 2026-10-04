@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cvw0nbbrhw5um" path="res://Scripts/wall_triangle.gd" id="1_nkp0r"]
+[ext_resource type="Texture2D" uid="uid://bt2mrlan8yl34" path="res://Sprites/wall.svg" id="2_ve5c2"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ig34k"]
+points = PackedVector2Array(-32, 0, 32, 0, 0, -64)
+
+[node name="Wall Triangle" type="StaticBody2D" unique_id=2093694238]
+script = ExtResource("1_nkp0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1854263159]
+shape = SubResource("ConvexPolygonShape2D_ig34k")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1241662314]
+texture_repeat = 2
+antialiased = true
+texture = ExtResource("2_ve5c2")
+polygon = PackedVector2Array(-32, 0, 32, 0, 0, -64)
+uv = PackedVector2Array(-32, 0, 32, 0, 0, -64)

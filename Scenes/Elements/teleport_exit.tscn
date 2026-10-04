@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cuccreevavnsd"]
+
+[ext_resource type="Texture2D" uid="uid://dhwcnrkunby0x" path="res://Sprites/teleport.svg" id="1_2kfsy"]
+[ext_resource type="Script" uid="uid://46n6kw3p27ob" path="res://Scripts/teleport_exit.gd" id="1_exit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sy3tv"]
+radius = 44.0
+
+[node name="TeleportExit" type="Area2D" unique_id=1187491670]
+script = ExtResource("1_exit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717170890]
+shape = SubResource("CircleShape2D_sy3tv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=133740288]
+self_modulate = Color(1, 0.72, 0.4, 1)
+texture = ExtResource("1_2kfsy")

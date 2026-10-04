@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bcoi41rhsveoo"]
 
-[ext_resource type="PackedScene" uid="uid://cajp0m7u3xdj4" path="res://Scenes/field_v2.tscn" id="2_b6fju"]
+[ext_resource type="PackedScene" uid="uid://ce71dyw5wq6ar" path="res://Scenes/field_v2.tscn" id="2_b6fju"]
 [ext_resource type="Script" uid="uid://251kpcuov0tg" path="res://Scripts/game.gd" id="2_game"]
 
 [node name="Game Scene" type="Node2D" unique_id=2002594137]
@@ -9,8 +9,9 @@ script = ExtResource("2_game")
 [node name="FieldV2" parent="." unique_id=1054342840 instance=ExtResource("2_b6fju")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2008271742]
-position = Vector2(0, -3600)
+position = Vector2(0, -2185)
 zoom = Vector2(0.5, 0.5)
+physics_interpolation_mode = 2
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=280648844]
 
@@ -23,4 +24,24 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.92)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Пробел — флипперы (оба)   •   ← / → — по отдельности   •   R — новый мяч"
+text = "Пробел — флипперы (оба)   •   ← / → — по отдельности   •   R — новый мяч   •   T — выбрать точку спавна (WASD)"
+
+
+[node name="Score" type="Label" parent="UI"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -68.0
+offset_right = 200.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

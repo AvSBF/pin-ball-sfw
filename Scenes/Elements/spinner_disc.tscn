@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_stlil"]
 radius = 70.0
 
-[node name="SpinnerDisc" type="AnimatableBody2D" unique_id=189933877]
+[node name="SpinnerDisc" type="AnimatableBody2D" groups=["spinner"] unique_id=189933877]
 script = ExtResource("1_o1xhs")
 rotation_speed = 60.0
 

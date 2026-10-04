@@ -9,7 +9,7 @@ radius = 50.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_vg7nd"]
 radius = 66.0
 
-[node name="SpinnerPlate" type="AnimatableBody2D" unique_id=908512480]
+[node name="SpinnerPlate" type="AnimatableBody2D" groups=["spinner"] unique_id=908512480]
 script = ExtResource("1_0cd1e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=936912512]

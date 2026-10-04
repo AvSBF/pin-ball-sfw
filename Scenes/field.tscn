@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Elements/orbit_spinner.tscn" id="6_orbit"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/bumper.tscn" id="7_3mg2h"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/spinner.tscn" id="7_spin"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/peg.tscn" id="8_mchkl"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/bumper_mini.tscn" id="9_5t20c"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/spinner_disc.tscn" id="10_3uadn"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/loop.tscn" id="14_6nc0r"]
@@ -18,6 +19,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/Elements/drain.tscn" id="26_1xnic"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/flipper.tscn" id="28_5ul30"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/kicker.tscn" id="30_kick"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/wall_quarter.tscn" id="32_quarter"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/wall_triangle.tscn" id="34_triangle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbyqf"]
 size = Vector2(3000, 12000)
@@ -30,6 +33,36 @@ size = Vector2(7950, 3000)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8juqs"]
 radius = 30.0
+
+[sub_resource type="Curve2D" id="Curve2D_1gixq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -600)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_5ul30"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -600)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_8oxa2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -600)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_cwibq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -600)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_3661v"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -600)
+}
+point_count = 2
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_378aw"]
 friction = 0.1
@@ -4179,30 +4212,37 @@ region_rect = Rect2(0, 0, 7950, 3000)
 
 [node name="Elements" type="Node2D" parent="." unique_id=1689724565]
 
-[node name="Wall" parent="Elements" unique_id=284422018 instance=ExtResource("3_fir65")]
+[node name="Wall" type="StaticBody2D" parent="Elements" unique_id=284422018 instance=ExtResource("3_fir65")]
 position = Vector2(5200, -300)
 
-[node name="Wall Semicircle" parent="Elements" unique_id=156137267 instance=ExtResource("5_xvgtc")]
+[node name="Wall Semicircle" type="StaticBody2D" parent="Elements" unique_id=156137267 instance=ExtResource("5_xvgtc")]
 position = Vector2(5200, 300)
+
+[node name="Wall Quarter" type="StaticBody2D" parent="Elements" unique_id=434816482 instance=ExtResource("32_quarter")]
+position = Vector2(5200, 700)
+arc_degrees = 90.0
+
+[node name="Wall Triangle" type="StaticBody2D" parent="Elements" unique_id=1048025771 instance=ExtResource("34_triangle")]
+position = Vector2(5200, 1100)
 
 [node name="Section 1" type="Node2D" parent="." unique_id=2066268826]
 
-[node name="Orbit Spinner" parent="Section 1" unique_id=402209191 instance=ExtResource("6_orbit")]
+[node name="Orbit Spinner" type="AnimatableBody2D" parent="Section 1" unique_id=402209191 groups=["spinner"] instance=ExtResource("6_orbit")]
 position = Vector2(-525, 1650)
 rotation_speed = 120.0
 
-[node name="Orbit Spinner2" parent="Section 1" unique_id=238168309 instance=ExtResource("6_orbit")]
+[node name="Orbit Spinner2" type="AnimatableBody2D" parent="Section 1" unique_id=238168309 groups=["spinner"] instance=ExtResource("6_orbit")]
 position = Vector2(525, 1650)
 rotation_speed = -120.0
 
-[node name="Spinner" parent="Section 1" unique_id=932702105 instance=ExtResource("7_spin")]
+[node name="Spinner" type="AnimatableBody2D" parent="Section 1" unique_id=932702105 groups=["spinner"] instance=ExtResource("7_spin")]
 position = Vector2(0, 2250)
 
 [node name="Section 2" type="Node2D" parent="." unique_id=338020632]
 
 [node name="Row 1" type="Node2D" parent="Section 2" unique_id=1094940815]
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 1" unique_id=154104910]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 1" unique_id=154104910 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg" unique_id=753937951]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4210,7 +4250,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg" unique_id=1463817333]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 1" unique_id=534687601]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 1" unique_id=534687601 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg2" unique_id=909464199]
@@ -4219,7 +4259,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg2" unique_id=345431038]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 1" unique_id=462614286]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 1" unique_id=462614286 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg3" unique_id=1180793099]
@@ -4228,7 +4268,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg3" unique_id=210524124]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1767541975]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1767541975 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg4" unique_id=139459513]
@@ -4237,7 +4277,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg4" unique_id=1974175050]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1772881906]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1772881906 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg5" unique_id=1613214444]
@@ -4246,7 +4286,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg5" unique_id=230049682]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 1" unique_id=278117911]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 1" unique_id=278117911 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg6" unique_id=396466678]
@@ -4255,7 +4295,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg6" unique_id=1215692294]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 1" unique_id=739193541]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 1" unique_id=739193541 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg7" unique_id=1693320788]
@@ -4264,7 +4304,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg7" unique_id=309079157]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1325093459]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1325093459 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg8" unique_id=1604428198]
@@ -4273,7 +4313,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg8" unique_id=678682900]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 1" unique_id=144376927]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 1" unique_id=144376927 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg9" unique_id=140557381]
@@ -4282,7 +4322,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg9" unique_id=1544187003]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 1" unique_id=51773339]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 1" unique_id=51773339 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg10" unique_id=102887606]
@@ -4291,19 +4331,13 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg10" unique_id=1066636630]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1737694734]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 1" unique_id=1788408786 groups=["peg"] instance=ExtResource("8_mchkl")]
 position = Vector2(-750, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 1/Peg11" unique_id=2081866235]
-shape = SubResource("CircleShape2D_8juqs")
-
-[node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 1/Peg11" unique_id=966236124]
-texture = ExtResource("1_8juqs")
 
 [node name="Row 2" type="Node2D" parent="Section 2" unique_id=185418109]
 position = Vector2(75, 150)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 2" unique_id=336258422]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 2" unique_id=336258422 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg" unique_id=1766786017]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4311,7 +4345,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg" unique_id=1286916677]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 2" unique_id=744691049]
+[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 2" unique_id=744691049 groups=["peg"]]
 position = Vector2(-900, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg12" unique_id=1619535134]
@@ -4320,7 +4354,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg12" unique_id=1005924894]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 2" unique_id=24663624]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 2" unique_id=24663624 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg2" unique_id=390861979]
@@ -4329,7 +4363,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg2" unique_id=427562268]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 2" unique_id=281699687]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 2" unique_id=281699687 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg3" unique_id=690009893]
@@ -4338,7 +4372,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg3" unique_id=720787904]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 2" unique_id=295312625]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 2" unique_id=295312625 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg4" unique_id=831437800]
@@ -4347,7 +4381,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg4" unique_id=652058512]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 2" unique_id=67162861]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 2" unique_id=67162861 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg5" unique_id=1669737721]
@@ -4356,7 +4390,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg5" unique_id=2090041963]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1811136972]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1811136972 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg6" unique_id=1984914298]
@@ -4365,7 +4399,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg6" unique_id=766274817]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1405386678]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1405386678 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg7" unique_id=1249580512]
@@ -4374,7 +4408,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg7" unique_id=1271054644]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 2" unique_id=2081320586]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 2" unique_id=2081320586 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg8" unique_id=1140304464]
@@ -4383,7 +4417,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg8" unique_id=1634316262]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1680146158]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1680146158 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg9" unique_id=1927797272]
@@ -4392,7 +4426,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg9" unique_id=1070877208]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1790068018]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 2" unique_id=1790068018 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg10" unique_id=216269577]
@@ -4401,7 +4435,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 2/Peg10" unique_id=71695957]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 2" unique_id=327144888]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 2" unique_id=327144888 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 2/Peg11" unique_id=1444647661]
@@ -4413,7 +4447,7 @@ texture = ExtResource("1_8juqs")
 [node name="Row 3" type="Node2D" parent="Section 2" unique_id=1797670140]
 position = Vector2(0, 300)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1107662192]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1107662192 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg" unique_id=2020420527]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4421,7 +4455,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg" unique_id=1719354792]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1743161591]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1743161591 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg2" unique_id=881013833]
@@ -4430,7 +4464,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg2" unique_id=1417451534]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1763421738]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1763421738 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg3" unique_id=1329684819]
@@ -4439,7 +4473,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg3" unique_id=1926997238]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 3" unique_id=182102826]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 3" unique_id=182102826 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg4" unique_id=1899002072]
@@ -4448,7 +4482,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg4" unique_id=1534159152]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 3" unique_id=883468916]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 3" unique_id=883468916 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg5" unique_id=742975472]
@@ -4457,7 +4491,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg5" unique_id=1452856232]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1895250267]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1895250267 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg6" unique_id=2055823704]
@@ -4466,7 +4500,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg6" unique_id=1010819848]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 3" unique_id=470742141]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 3" unique_id=470742141 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg7" unique_id=323880471]
@@ -4475,7 +4509,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg7" unique_id=368984574]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 3" unique_id=809193172]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 3" unique_id=809193172 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg8" unique_id=860733828]
@@ -4484,7 +4518,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg8" unique_id=273963442]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1205060011]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1205060011 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg9" unique_id=685005411]
@@ -4493,7 +4527,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg9" unique_id=1427708529]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 3" unique_id=713021886]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 3" unique_id=713021886 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg10" unique_id=1779298548]
@@ -4502,7 +4536,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 3/Peg10" unique_id=858977177]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1896456072]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 3" unique_id=1896456072 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 3/Peg11" unique_id=433496812]
@@ -4514,7 +4548,7 @@ texture = ExtResource("1_8juqs")
 [node name="Row 4" type="Node2D" parent="Section 2" unique_id=1127739727]
 position = Vector2(75, 450)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1696658967]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1696658967 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg" unique_id=70909456]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4522,7 +4556,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg" unique_id=117356176]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1639968557]
+[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1639968557 groups=["peg"]]
 position = Vector2(-900, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg12" unique_id=657521685]
@@ -4531,7 +4565,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg12" unique_id=1498125540]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1201624657]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1201624657 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg2" unique_id=1814084763]
@@ -4540,7 +4574,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg2" unique_id=61773323]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1219165787]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1219165787 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg3" unique_id=1336400967]
@@ -4549,7 +4583,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg3" unique_id=1325020582]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1860557387]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1860557387 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg4" unique_id=1871294767]
@@ -4558,7 +4592,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg4" unique_id=903084274]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 4" unique_id=2111493775]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 4" unique_id=2111493775 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg5" unique_id=1559722024]
@@ -4567,7 +4601,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg5" unique_id=1030770046]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1107193782]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1107193782 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg6" unique_id=1771283126]
@@ -4576,7 +4610,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg6" unique_id=320754376]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1022129952]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1022129952 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg7" unique_id=321262692]
@@ -4585,7 +4619,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg7" unique_id=1740918293]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 4" unique_id=793533991]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 4" unique_id=793533991 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg8" unique_id=1811017735]
@@ -4594,7 +4628,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg8" unique_id=2016142311]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1473639503]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 4" unique_id=1473639503 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg9" unique_id=1702258972]
@@ -4603,7 +4637,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg9" unique_id=1843974497]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 4" unique_id=964043173]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 4" unique_id=964043173 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg10" unique_id=1290903492]
@@ -4612,7 +4646,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 4/Peg10" unique_id=1037165673]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 4" unique_id=131114481]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 4" unique_id=131114481 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 4/Peg11" unique_id=1255445028]
@@ -4624,7 +4658,7 @@ texture = ExtResource("1_8juqs")
 [node name="Row 5" type="Node2D" parent="Section 2" unique_id=2068225182]
 position = Vector2(0, 600)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 5" unique_id=329328248]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 5" unique_id=329328248 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg" unique_id=817125359]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4632,7 +4666,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg" unique_id=389911090]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1395625289]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1395625289 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg2" unique_id=429416905]
@@ -4641,7 +4675,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg2" unique_id=1049999264]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 5" unique_id=574770722]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 5" unique_id=574770722 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg3" unique_id=912096755]
@@ -4650,7 +4684,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg3" unique_id=927700671]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1013322259]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1013322259 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg4" unique_id=1263543066]
@@ -4659,7 +4693,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg4" unique_id=1388676038]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1766937149]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1766937149 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg5" unique_id=1225573930]
@@ -4668,7 +4702,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg5" unique_id=780788183]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 5" unique_id=885797126]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 5" unique_id=885797126 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg6" unique_id=1283094602]
@@ -4677,7 +4711,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg6" unique_id=2116463272]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1734516566]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1734516566 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg7" unique_id=1041381481]
@@ -4686,7 +4720,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg7" unique_id=460366601]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 5" unique_id=377680051]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 5" unique_id=377680051 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg8" unique_id=1381437405]
@@ -4695,7 +4729,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg8" unique_id=367511933]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1187996924]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1187996924 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg9" unique_id=123468311]
@@ -4704,7 +4738,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg9" unique_id=334598383]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 5" unique_id=241479554]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 5" unique_id=241479554 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg10" unique_id=1534158803]
@@ -4713,7 +4747,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 5/Peg10" unique_id=1271268700]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1891992416]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 5" unique_id=1891992416 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 5/Peg11" unique_id=1041665292]
@@ -4725,7 +4759,7 @@ texture = ExtResource("1_8juqs")
 [node name="Row 6" type="Node2D" parent="Section 2" unique_id=1070168805]
 position = Vector2(75, 750)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 6" unique_id=592596732]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 6" unique_id=592596732 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg" unique_id=464634465]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4733,7 +4767,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg" unique_id=1343858480]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1354545760]
+[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1354545760 groups=["peg"]]
 position = Vector2(-900, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg12" unique_id=696252950]
@@ -4742,7 +4776,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg12" unique_id=1956744314]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1985056610]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1985056610 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg2" unique_id=350327211]
@@ -4751,7 +4785,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg2" unique_id=1442882332]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1966725658]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1966725658 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg3" unique_id=671767251]
@@ -4760,7 +4794,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg3" unique_id=1714907666]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 6" unique_id=716653295]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 6" unique_id=716653295 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg4" unique_id=497103487]
@@ -4769,7 +4803,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg4" unique_id=649164354]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1647301125]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1647301125 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg5" unique_id=258339301]
@@ -4778,7 +4812,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg5" unique_id=1823872243]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 6" unique_id=390572744]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 6" unique_id=390572744 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg6" unique_id=110743443]
@@ -4787,7 +4821,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg6" unique_id=2089128143]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1783340371]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 6" unique_id=1783340371 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg7" unique_id=37794565]
@@ -4796,7 +4830,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg7" unique_id=2024511759]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 6" unique_id=384938718]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 6" unique_id=384938718 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg8" unique_id=1975746592]
@@ -4805,7 +4839,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg8" unique_id=145789955]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 6" unique_id=301865960]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 6" unique_id=301865960 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg9" unique_id=1000464971]
@@ -4814,7 +4848,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg9" unique_id=1824910922]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 6" unique_id=2039764343]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 6" unique_id=2039764343 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg10" unique_id=2036645530]
@@ -4823,7 +4857,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 6/Peg10" unique_id=1684755401]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 6" unique_id=904982378]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 6" unique_id=904982378 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 6/Peg11" unique_id=1450309680]
@@ -4835,7 +4869,7 @@ texture = ExtResource("1_8juqs")
 [node name="Row 7" type="Node2D" parent="Section 2" unique_id=1727865285]
 position = Vector2(0, 900)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1747724180]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1747724180 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg" unique_id=861168985]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4843,7 +4877,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg" unique_id=1298301232]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 7" unique_id=566037569]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 7" unique_id=566037569 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg2" unique_id=134606621]
@@ -4852,7 +4886,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg2" unique_id=301291182]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 7" unique_id=94929544]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 7" unique_id=94929544 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg3" unique_id=694085062]
@@ -4861,7 +4895,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg3" unique_id=483779783]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 7" unique_id=2027709049]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 7" unique_id=2027709049 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg4" unique_id=1890028587]
@@ -4870,7 +4904,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg4" unique_id=2080410629]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1135372537]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1135372537 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg5" unique_id=108886915]
@@ -4879,7 +4913,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg5" unique_id=2008892038]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 7" unique_id=752693073]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 7" unique_id=752693073 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg6" unique_id=492527349]
@@ -4888,7 +4922,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg6" unique_id=860401626]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1508969970]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1508969970 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg7" unique_id=1590265738]
@@ -4897,7 +4931,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg7" unique_id=1029495423]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 7" unique_id=393959337]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 7" unique_id=393959337 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg8" unique_id=1198748933]
@@ -4906,7 +4940,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg8" unique_id=1047234756]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1125563510]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 7" unique_id=1125563510 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg9" unique_id=2004607644]
@@ -4915,7 +4949,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg9" unique_id=1822120923]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 7" unique_id=781147855]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 7" unique_id=781147855 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg10" unique_id=1474941395]
@@ -4924,7 +4958,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 7/Peg10" unique_id=1920701552]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 7" unique_id=832892778]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 7" unique_id=832892778 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 7/Peg11" unique_id=407733074]
@@ -4936,7 +4970,7 @@ texture = ExtResource("1_8juqs")
 [node name="Row 8" type="Node2D" parent="Section 2" unique_id=1720079325]
 position = Vector2(75, 1050)
 
-[node name="Peg" type="StaticBody2D" parent="Section 2/Row 8" unique_id=972566121]
+[node name="Peg" type="StaticBody2D" parent="Section 2/Row 8" unique_id=972566121 groups=["peg"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg" unique_id=685762335]
 shape = SubResource("CircleShape2D_8juqs")
@@ -4944,7 +4978,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg" unique_id=1237427099]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1222412120]
+[node name="Peg12" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1222412120 groups=["peg"]]
 position = Vector2(-900, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg12" unique_id=1553494046]
@@ -4953,7 +4987,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg12" unique_id=1358692089]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 8" unique_id=639184136]
+[node name="Peg2" type="StaticBody2D" parent="Section 2/Row 8" unique_id=639184136 groups=["peg"]]
 position = Vector2(150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg2" unique_id=42420163]
@@ -4962,7 +4996,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg2" unique_id=432023942]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1527969403]
+[node name="Peg3" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1527969403 groups=["peg"]]
 position = Vector2(300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg3" unique_id=1457077850]
@@ -4971,7 +5005,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg3" unique_id=1601345823]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 8" unique_id=463132274]
+[node name="Peg4" type="StaticBody2D" parent="Section 2/Row 8" unique_id=463132274 groups=["peg"]]
 position = Vector2(450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg4" unique_id=799021260]
@@ -4980,7 +5014,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg4" unique_id=1501440753]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 8" unique_id=863439353]
+[node name="Peg5" type="StaticBody2D" parent="Section 2/Row 8" unique_id=863439353 groups=["peg"]]
 position = Vector2(600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg5" unique_id=1705909686]
@@ -4989,7 +5023,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg5" unique_id=2130978619]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1252478715]
+[node name="Peg6" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1252478715 groups=["peg"]]
 position = Vector2(750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg6" unique_id=780419147]
@@ -4998,7 +5032,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg6" unique_id=1111150738]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1461948292]
+[node name="Peg7" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1461948292 groups=["peg"]]
 position = Vector2(-150, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg7" unique_id=864546167]
@@ -5007,7 +5041,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg7" unique_id=1503878955]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 8" unique_id=457002902]
+[node name="Peg8" type="StaticBody2D" parent="Section 2/Row 8" unique_id=457002902 groups=["peg"]]
 position = Vector2(-300, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg8" unique_id=1618450223]
@@ -5016,7 +5050,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg8" unique_id=623788246]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 8" unique_id=933613961]
+[node name="Peg9" type="StaticBody2D" parent="Section 2/Row 8" unique_id=933613961 groups=["peg"]]
 position = Vector2(-450, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg9" unique_id=98452525]
@@ -5025,7 +5059,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg9" unique_id=1367864871]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1070263547]
+[node name="Peg10" type="StaticBody2D" parent="Section 2/Row 8" unique_id=1070263547 groups=["peg"]]
 position = Vector2(-600, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg10" unique_id=956925283]
@@ -5034,7 +5068,7 @@ shape = SubResource("CircleShape2D_8juqs")
 [node name="Sprite2D" type="Sprite2D" parent="Section 2/Row 8/Peg10" unique_id=573879933]
 texture = ExtResource("1_8juqs")
 
-[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 8" unique_id=65229092]
+[node name="Peg11" type="StaticBody2D" parent="Section 2/Row 8" unique_id=65229092 groups=["peg"]]
 position = Vector2(-750, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Section 2/Row 8/Peg11" unique_id=1197734101]
@@ -5045,137 +5079,156 @@ texture = ExtResource("1_8juqs")
 
 [node name="Section 3" type="Node2D" parent="." unique_id=475580048]
 
-[node name="Wall" parent="Section 3" unique_id=1242288888 instance=ExtResource("3_fir65")]
+[node name="Wall" type="StaticBody2D" parent="Section 3" unique_id=1242288888 instance=ExtResource("3_fir65")]
 position = Vector2(550, -2200)
 rotation = 1.5707964
 
-[node name="Wall2" parent="Section 3" unique_id=1336820383 instance=ExtResource("3_fir65")]
+[node name="Wall2" type="StaticBody2D" parent="Section 3" unique_id=1336820383 instance=ExtResource("3_fir65")]
 position = Vector2(800, -2200)
 rotation = 1.5707964
 
-[node name="Wall3" parent="Section 3" unique_id=499785878 instance=ExtResource("3_fir65")]
+[node name="Wall3" type="StaticBody2D" parent="Section 3" unique_id=499785878 instance=ExtResource("3_fir65")]
 position = Vector2(-522, -800)
 rotation = 0.5235988
 
-[node name="Wall4" parent="Section 3" unique_id=567918711 instance=ExtResource("3_fir65")]
+[node name="Wall4" type="StaticBody2D" parent="Section 3" unique_id=567918711 instance=ExtResource("3_fir65")]
 position = Vector2(525, -800)
 rotation = -0.5235988
 
-[node name="Wall5" parent="Section 3" unique_id=423171350 instance=ExtResource("3_fir65")]
+[node name="Wall5" type="StaticBody2D" parent="Section 3" unique_id=423171350 instance=ExtResource("3_fir65")]
 position = Vector2(1000, -2950)
 rotation = 2.6179938
 
-[node name="Wall6" parent="Section 3" unique_id=1118792611 instance=ExtResource("3_fir65")]
+[node name="Wall6" type="StaticBody2D" parent="Section 3" unique_id=1118792611 instance=ExtResource("3_fir65")]
 position = Vector2(-1000, -2950)
 rotation = -2.6179938
 
-[node name="Kicker" parent="Section 3" unique_id=1010605995 instance=ExtResource("30_kick")]
+[node name="Kicker" type="Area2D" parent="Section 3" unique_id=1010605995 groups=["kicker"] instance=ExtResource("30_kick")]
 position = Vector2(0, -2620)
 rotation = 3.1415927
 scale = Vector2(3, 3)
 
-[node name="Kicker2" parent="Section 3" unique_id=167146131 instance=ExtResource("30_kick")]
+[node name="Path2D" type="Path2D" parent="Section 3/Kicker" unique_id=996415341]
+curve = SubResource("Curve2D_1gixq")
+
+[node name="Kicker2" type="Area2D" parent="Section 3" unique_id=167146131 groups=["kicker"] instance=ExtResource("30_kick")]
 position = Vector2(-480, -1680)
 rotation = 0.6108652
 scale = Vector2(1.4, 1.4)
 
-[node name="Kicker3" parent="Section 3" unique_id=1972444255 instance=ExtResource("30_kick")]
+[node name="Path2D" type="Path2D" parent="Section 3/Kicker2" unique_id=2118055038]
+curve = SubResource("Curve2D_5ul30")
+
+[node name="Kicker3" type="Area2D" parent="Section 3" unique_id=1972444255 groups=["kicker"] instance=ExtResource("30_kick")]
 position = Vector2(480, -1680)
 rotation = -0.6108652
 scale = Vector2(1.4, 1.4)
 
-[node name="Kicker4" parent="Section 3" unique_id=1072805136 instance=ExtResource("30_kick")]
+[node name="Path2D" type="Path2D" parent="Section 3/Kicker3" unique_id=767204560]
+curve = SubResource("Curve2D_8oxa2")
+
+[node name="Kicker4" type="Area2D" parent="Section 3" unique_id=1072805136 groups=["kicker"] instance=ExtResource("30_kick")]
 position = Vector2(-760, -500)
 rotation = 0.6108652
 scale = Vector2(1.4, 1.4)
 
-[node name="Kicker5" parent="Section 3" unique_id=1526180656 instance=ExtResource("30_kick")]
+[node name="Path2D" type="Path2D" parent="Section 3/Kicker4" unique_id=1904599350]
+curve = SubResource("Curve2D_cwibq")
+
+[node name="Kicker5" type="Area2D" parent="Section 3" unique_id=1526180656 groups=["kicker"] instance=ExtResource("30_kick")]
 position = Vector2(760, -500)
 rotation = -0.6108652
 scale = Vector2(1.4, 1.4)
 
-[node name="Flipper3" parent="Section 3" unique_id=248558180 instance=ExtResource("28_5ul30")]
+[node name="Path2D" type="Path2D" parent="Section 3/Kicker5" unique_id=947313464]
+curve = SubResource("Curve2D_3661v")
+
+[node name="Flipper3" type="AnimatableBody2D" parent="Section 3" unique_id=248558180 instance=ExtResource("28_5ul30")]
 position = Vector2(-320, -950)
 rotation = 0.34906584
 
-[node name="Flipper4" parent="Section 3" unique_id=74142536 instance=ExtResource("28_5ul30")]
+[node name="Flipper4" type="AnimatableBody2D" parent="Section 3" unique_id=74142536 instance=ExtResource("28_5ul30")]
 position = Vector2(320, -950)
 rotation = 2.7925267
 flip_action = "ui_right"
 rest_angle = 160.0
 active_angle = 205.0
 
-[node name="Bumper" parent="Section 3" unique_id=667671453 instance=ExtResource("7_3mg2h")]
+[node name="Bumper" type="StaticBody2D" parent="Section 3" unique_id=667671453 groups=["bumper"] instance=ExtResource("7_3mg2h")]
 position = Vector2(0, -1780)
+kick_force = 650.0
 
-[node name="Bumper2" parent="Section 3" unique_id=1010818087 instance=ExtResource("7_3mg2h")]
+[node name="Bumper2" type="StaticBody2D" parent="Section 3" unique_id=1010818087 groups=["bumper"] instance=ExtResource("7_3mg2h")]
 position = Vector2(-200, -1550)
+kick_force = 650.0
 
-[node name="Bumper3" parent="Section 3" unique_id=1410138294 instance=ExtResource("7_3mg2h")]
+[node name="Bumper3" type="StaticBody2D" parent="Section 3" unique_id=1410138294 groups=["bumper"] instance=ExtResource("7_3mg2h")]
 position = Vector2(200, -1550)
+kick_force = 650.0
 
-[node name="MiniBumper" parent="Section 3" unique_id=1725865083 instance=ExtResource("9_5t20c")]
+[node name="MiniBumper" type="StaticBody2D" parent="Section 3" unique_id=1725865083 groups=["mini_bumper"] instance=ExtResource("9_5t20c")]
 position = Vector2(-300, -1250)
 kick_force = 350.0
 
-[node name="MiniBumper2" parent="Section 3" unique_id=2128116134 instance=ExtResource("9_5t20c")]
+[node name="MiniBumper2" type="StaticBody2D" parent="Section 3" unique_id=2128116134 groups=["mini_bumper"] instance=ExtResource("9_5t20c")]
 position = Vector2(-100, -1250)
 kick_force = 350.0
 
-[node name="MiniBumper3" parent="Section 3" unique_id=1760415909 instance=ExtResource("9_5t20c")]
+[node name="MiniBumper3" type="StaticBody2D" parent="Section 3" unique_id=1760415909 groups=["mini_bumper"] instance=ExtResource("9_5t20c")]
 position = Vector2(100, -1250)
 kick_force = 350.0
 
-[node name="MiniBumper4" parent="Section 3" unique_id=1104678433 instance=ExtResource("9_5t20c")]
+[node name="MiniBumper4" type="StaticBody2D" parent="Section 3" unique_id=1104678433 groups=["mini_bumper"] instance=ExtResource("9_5t20c")]
 position = Vector2(300, -1250)
 kick_force = 350.0
 
-[node name="Spinner Disc" parent="Section 3" unique_id=189933877 instance=ExtResource("10_3uadn")]
+[node name="Spinner Disc" type="AnimatableBody2D" parent="Section 3" unique_id=189933877 groups=["spinner"] instance=ExtResource("10_3uadn")]
 position = Vector2(0, -1450)
+rotation_speed = 60.0
 
-[node name="Loop" parent="Section 3" unique_id=851559527 instance=ExtResource("14_6nc0r")]
+[node name="Loop" type="StaticBody2D" parent="Section 3" unique_id=851559527 groups=["loop"] instance=ExtResource("14_6nc0r")]
 position = Vector2(-625, -2275)
 
-[node name="Target" parent="Section 3" unique_id=694821948 instance=ExtResource("16_v4qda")]
+[node name="Target" type="StaticBody2D" parent="Section 3" unique_id=694821948 groups=["targets"] instance=ExtResource("16_v4qda")]
 position = Vector2(675, -2425)
 physics_material_override = SubResource("PhysicsMaterial_378aw")
 
-[node name="Target2" parent="Section 3" unique_id=98190221 instance=ExtResource("16_v4qda")]
+[node name="Target2" type="StaticBody2D" parent="Section 3" unique_id=98190221 groups=["targets"] instance=ExtResource("16_v4qda")]
 position = Vector2(675, -2300)
 physics_material_override = SubResource("PhysicsMaterial_378aw")
 
-[node name="Target3" parent="Section 3" unique_id=1645976783 instance=ExtResource("16_v4qda")]
+[node name="Target3" type="StaticBody2D" parent="Section 3" unique_id=1645976783 groups=["targets"] instance=ExtResource("16_v4qda")]
 position = Vector2(675, -2175)
 physics_material_override = SubResource("PhysicsMaterial_378aw")
 
-[node name="Gate" parent="Section 3" unique_id=1792351116 instance=ExtResource("18_u76ox")]
+[node name="Gate" type="StaticBody2D" parent="Section 3" unique_id=1792351116 instance=ExtResource("18_u76ox")]
 position = Vector2(675, -1950)
 
-[node name="BonusZone" parent="Section 3" unique_id=1043156048 instance=ExtResource("20_xg7xs")]
+[node name="BonusZone" type="Area2D" parent="Section 3" unique_id=1043156048 groups=["bonus_zone"] instance=ExtResource("20_xg7xs")]
 position = Vector2(-150, -800)
 
-[node name="BonusZone2" parent="Section 3" unique_id=2111887424 instance=ExtResource("20_xg7xs")]
+[node name="BonusZone2" type="Area2D" parent="Section 3" unique_id=2111887424 groups=["bonus_zone"] instance=ExtResource("20_xg7xs")]
 position = Vector2(0, -800)
 multiplier = 4
 
-[node name="BonusZone3" parent="Section 3" unique_id=2098557238 instance=ExtResource("20_xg7xs")]
+[node name="BonusZone3" type="Area2D" parent="Section 3" unique_id=2098557238 groups=["bonus_zone"] instance=ExtResource("20_xg7xs")]
 position = Vector2(150, -800)
 multiplier = 8
 
-[node name="Lift" parent="Section 3" unique_id=1855294027 instance=ExtResource("22_j4po7")]
+[node name="Lift" type="Area2D" parent="Section 3" unique_id=1855294027 groups=["lift"] instance=ExtResource("22_j4po7")]
 position = Vector2(-700, -1300)
 
-[node name="SpinnerPlate" parent="Section 3" unique_id=908512480 instance=ExtResource("24_45p18")]
+[node name="SpinnerPlate" type="AnimatableBody2D" parent="Section 3" unique_id=908512480 groups=["spinner"] instance=ExtResource("24_45p18")]
 position = Vector2(0, -1000)
 
-[node name="Drain" parent="Section 3" unique_id=612936136 instance=ExtResource("26_1xnic")]
+[node name="Drain" type="Area2D" parent="Section 3" unique_id=612936136 instance=ExtResource("26_1xnic")]
 position = Vector2(0, -400)
 
-[node name="Flipper" parent="Section 3" unique_id=31294208 instance=ExtResource("28_5ul30")]
+[node name="Flipper" type="AnimatableBody2D" parent="Section 3" unique_id=31294208 instance=ExtResource("28_5ul30")]
 position = Vector2(-296.99997, -661)
 rotation = 0.34906584
 
-[node name="Flipper2" parent="Section 3" unique_id=1087725464 instance=ExtResource("28_5ul30")]
+[node name="Flipper2" type="AnimatableBody2D" parent="Section 3" unique_id=1087725464 instance=ExtResource("28_5ul30")]
 position = Vector2(298, -663)
 rotation = 2.7925267
 flip_action = "ui_right"

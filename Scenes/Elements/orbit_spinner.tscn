@@ -12,7 +12,7 @@ radius = 30.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_exs7c"]
 radius = 45.0
 
-[node name="Orbit Spinner" type="AnimatableBody2D" unique_id=2011777777]
+[node name="Orbit Spinner" type="AnimatableBody2D" groups=["spinner"] unique_id=2011777777]
 script = ExtResource("1_ku5s0")
 
 [node name="Peg" type="CollisionShape2D" parent="." unique_id=690475004]
