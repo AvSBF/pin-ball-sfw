@@ -4,3 +4,10 @@
 
 [resource]
 script = ExtResource("1_rules")
+points_per_group = {
+"bumper": 100,
+"kicker": 25,
+"lift": 25,
+"mini_bumper": 50,
+"peg": 10
+}

@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/Elements/teleport_entry.tscn" id="16_entry"]
 [ext_resource type="PackedScene" uid="uid://cuccreevavnsd" path="res://Scenes/Elements/teleport_exit.tscn" id="17_exit"]
 [ext_resource type="PackedScene" uid="uid://cj1wj2cr81w3f" path="res://Scenes/Elements/wall_semicircle.tscn" id="18_j6t84"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/drain.tscn" id="19_fsbei"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/loop.tscn" id="20_8ry2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmoe8"]
 size = Vector2(1290, 8064)
@@ -976,10 +978,35 @@ rotation = -1.5707964
 length = 100.0
 thickness = 10.0
 
+[node name="Wall2" parent="." unique_id=1642106922 instance=ExtResource("1_3rdnx")]
+position = Vector2(-416, -712)
+rotation = -1.5707964
+length = 255.0
+thickness = 10.0
+
+[node name="Wall3" parent="." unique_id=300008276 instance=ExtResource("1_3rdnx")]
+position = Vector2(-328, -664)
+rotation = -1.5707964
+length = 255.0
+thickness = 10.0
+
+[node name="Wall4" parent="." unique_id=2067900874 instance=ExtResource("1_3rdnx")]
+position = Vector2(-232, -616)
+rotation = -1.5707964
+length = 255.0
+thickness = 10.0
+
 [node name="TeleportExit" parent="." unique_id=1992256586 instance=ExtResource("17_exit")]
 position = Vector2(0, -4032)
 randomize_x = true
 random_x_range = 5.0
+visible_in_game = false
+
+[node name="TeleportExit4" parent="." unique_id=1187491670 instance=ExtResource("17_exit")]
+position = Vector2(-744, -3880)
+randomize_x = true
+random_x_range = 5.0
+visible_in_game = false
 
 [node name="TeleportEntry" parent="." unique_id=94244430 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(584, -487.99997)
@@ -987,10 +1014,100 @@ scale = Vector2(0.62973726, 0.62973726)
 exit = NodePath("../TeleportExit")
 
 [node name="Wall Semicircle" parent="." unique_id=650577891 instance=ExtResource("18_j6t84")]
-position = Vector2(0, -960)
+position = Vector2(-113, -960)
+outer_radius = 64.0
+thickness = 16.0
+
+[node name="Wall Semicircle5" parent="." unique_id=474202709 instance=ExtResource("18_j6t84")]
+position = Vector2(-224, -960)
+outer_radius = 64.0
+thickness = 16.0
+
+[node name="Wall Semicircle3" parent="." unique_id=173640987 instance=ExtResource("18_j6t84")]
+position = Vector2(112, -960)
+outer_radius = 64.0
+thickness = 16.0
+
+[node name="Wall Semicircle4" parent="." unique_id=1489453107 instance=ExtResource("18_j6t84")]
+position = Vector2(224, -960)
 outer_radius = 64.0
 thickness = 16.0
 
 [node name="TeleportEntry2" parent="." unique_id=1765347335 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
-position = Vector2(0, -960)
+position = Vector2(0, -976.00006)
+scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit")
+
+[node name="TeleportEntry4" parent="." unique_id=2021822010 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+position = Vector2(-112.99999, -976.00006)
+scale = Vector2(0.44624245, 0.44624245)
+exit = NodePath("../TeleportExit3")
+
+[node name="TeleportEntry5" parent="." unique_id=1123028480 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+position = Vector2(-224, -976.00006)
+scale = Vector2(0.44624245, 0.44624245)
+exit = NodePath("../TeleportExit2")
+
+[node name="TeleportEntry6" parent="." unique_id=1586720720 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+position = Vector2(111.999985, -976.00006)
+scale = Vector2(0.44624245, 0.44624245)
+exit = NodePath("../TeleportExit4")
+
+[node name="TeleportEntry7" parent="." unique_id=1956346800 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+position = Vector2(224, -976.00006)
+scale = Vector2(0.44624245, 0.44624245)
+exit = NodePath("../TeleportExit5")
+
+[node name="Wall Semicircle2" parent="." unique_id=232766287 instance=ExtResource("18_j6t84")]
+position = Vector2(0, -960)
+outer_radius = 64.0
+thickness = 16.0
+
+[node name="TeleportEntry3" parent="." unique_id=2045684181 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+position = Vector2(0, -976.00006)
+scale = Vector2(0.44624245, 0.44624245)
+exit = NodePath("../TeleportExit")
+
+[node name="BonusZone" parent="." unique_id=1717154488 instance=ExtResource("11_p8r0b")]
+position = Vector2(-458, -680.00006)
+scale = Vector2(0.5114617, 0.5114617)
+
+[node name="BonusZone2" parent="." unique_id=1836122405 instance=ExtResource("11_p8r0b")]
+position = Vector2(-372, -643.00006)
+scale = Vector2(0.5114617, 0.5114617)
+multiplier = 4
+
+[node name="BonusZone3" parent="." unique_id=334076686 instance=ExtResource("11_p8r0b")]
+position = Vector2(-280.00003, -608.00006)
+scale = Vector2(0.5114617, 0.5114617)
+multiplier = 6
+
+[node name="Drain" parent="." unique_id=612936136 instance=ExtResource("19_fsbei")]
+position = Vector2(0, -224)
+
+[node name="Loop" parent="." unique_id=280732249 instance=ExtResource("20_8ry2m")]
+position = Vector2(360, -696)
+rotation = -0.7853982
+scale = Vector2(0.3284279, 0.3284279)
+
+[node name="Wall Quarter" parent="." unique_id=1752369355 instance=ExtResource("5_h2hy6")]
+position = Vector2(-400, -3896)
+rotation = 3.1415927
+outer_radius = 450.0
+
+[node name="TeleportExit2" parent="." unique_id=1519678267 instance=ExtResource("17_exit")]
+position = Vector2(0, -320)
+randomize_x = true
+random_x_range = 5.0
+visible_in_game = false
+
+[node name="TeleportExit5" parent="." unique_id=1013723430 instance=ExtResource("17_exit")]
+position = Vector2(320, -736)
+scale = Vector2(0.477801, 0.477801)
+randomize_x = true
+random_x_range = 5.0
+visible_in_game = false
+
+[node name="TeleportExit3" parent="." unique_id=2072968704 instance=ExtResource("17_exit")]
+position = Vector2(-592, -1328)
+visible_in_game = false
