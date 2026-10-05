@@ -24,6 +24,7 @@ var _tracking_ball := false
 
 func _ready() -> void:
 	randomize()
+	add_to_group("score_manager")
 	_spawn_ball()
 
 
@@ -77,14 +78,20 @@ func _spawn_ball() -> void:
 	zone.area_entered.connect(_on_ball_touched)
 
 
-func _on_ball_touched(node: Node) -> void:
-	var points := _points_for(node)
+func award_points(points: int, world_position: Vector2) -> void:
 	if points <= 0:
 		return
 	_score += points
 	_score_label.text = str(_score)
+	_spawn_points_popup(world_position, points)
+
+
+func _on_ball_touched(node: Node) -> void:
+	var points := _points_for(node)
+	if points <= 0:
+		return
 	if is_instance_valid(_current_ball):
-		_spawn_points_popup(_current_ball.global_position, points)
+		award_points(points, _current_ball.global_position)
 
 
 func _spawn_points_popup(world_position: Vector2, points: int) -> void:

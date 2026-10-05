@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/Elements/bumper_mini.tscn" id="2_rcs8g"]
 [ext_resource type="Texture2D" uid="uid://t85x0b2ilb40" path="res://Sprites/peg.svg" id="3_i7u70"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/spinner_plate.tscn" id="3_rcs8g"]
-[ext_resource type="PackedScene" uid="uid://b1bvbbcrjggrs" path="res://Scenes/Elements/spinner.tscn" id="4_i7u70"]
-[ext_resource type="PackedScene" uid="uid://cqysqo5ooysxa" path="res://Scenes/Elements/wall_quarter.tscn" id="5_h2hy6"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/spinner.tscn" id="4_i7u70"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/wall_quarter.tscn" id="5_h2hy6"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/kicker.tscn" id="6_32blk"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/orbit_spinner.tscn" id="7_finrv"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/wall_triangle.tscn" id="8_olu0q"]
@@ -14,12 +14,13 @@
 [ext_resource type="PackedScene" path="res://Scenes/Elements/bonus_zone.tscn" id="11_p8r0b"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/bumper.tscn" id="12_tmp7d"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/flipper.tscn" id="14_2grtb"]
-[ext_resource type="PackedScene" uid="uid://cufgojsve05n7" path="res://Scenes/Elements/path_hint.tscn" id="15_sk0n4"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/path_hint.tscn" id="15_sk0n4"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/teleport_entry.tscn" id="16_entry"]
-[ext_resource type="PackedScene" uid="uid://cuccreevavnsd" path="res://Scenes/Elements/teleport_exit.tscn" id="17_exit"]
-[ext_resource type="PackedScene" uid="uid://cj1wj2cr81w3f" path="res://Scenes/Elements/wall_semicircle.tscn" id="18_j6t84"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/teleport_exit.tscn" id="17_exit"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/wall_semicircle.tscn" id="18_j6t84"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/drain.tscn" id="19_fsbei"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/loop.tscn" id="20_8ry2m"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/score_bin.tscn" id="36_6jo4j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmoe8"]
 size = Vector2(1290, 8064)
@@ -46,67 +47,67 @@ point_count = 4
 
 [node name="Walls" type="Node2D" parent="." unique_id=1900748722]
 
-[node name="Wall" parent="Walls" unique_id=284422018 instance=ExtResource("1_3rdnx")]
+[node name="Wall" type="StaticBody2D" parent="Walls" unique_id=284422018 instance=ExtResource("1_3rdnx")]
 position = Vector2(-1000, 0)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall2" parent="Walls" unique_id=695212419 instance=ExtResource("1_3rdnx")]
+[node name="Wall2" type="StaticBody2D" parent="Walls" unique_id=695212419 instance=ExtResource("1_3rdnx")]
 position = Vector2(1000, 0)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall3" parent="Walls" unique_id=693018255 instance=ExtResource("1_3rdnx")]
+[node name="Wall3" type="StaticBody2D" parent="Walls" unique_id=693018255 instance=ExtResource("1_3rdnx")]
 position = Vector2(-1000, -4032)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall6" parent="Walls" unique_id=1131799610 instance=ExtResource("1_3rdnx")]
+[node name="Wall6" type="StaticBody2D" parent="Walls" unique_id=1131799610 instance=ExtResource("1_3rdnx")]
 position = Vector2(-1430, 1.5276669e-12)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall7" parent="Walls" unique_id=1622874675 instance=ExtResource("1_3rdnx")]
+[node name="Wall7" type="StaticBody2D" parent="Walls" unique_id=1622874675 instance=ExtResource("1_3rdnx")]
 position = Vector2(-1430, -4032)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall8" parent="Walls" unique_id=1346415547 instance=ExtResource("1_3rdnx")]
+[node name="Wall8" type="StaticBody2D" parent="Walls" unique_id=1346415547 instance=ExtResource("1_3rdnx")]
 position = Vector2(-1860, 3.0553338e-12)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall9" parent="Walls" unique_id=198695289 instance=ExtResource("1_3rdnx")]
+[node name="Wall9" type="StaticBody2D" parent="Walls" unique_id=198695289 instance=ExtResource("1_3rdnx")]
 position = Vector2(-1860, -4032)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall4" parent="Walls" unique_id=2131175605 instance=ExtResource("1_3rdnx")]
+[node name="Wall4" type="StaticBody2D" parent="Walls" unique_id=2131175605 instance=ExtResource("1_3rdnx")]
 position = Vector2(1000, -4032)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall10" parent="Walls" unique_id=2130621767 instance=ExtResource("1_3rdnx")]
+[node name="Wall10" type="StaticBody2D" parent="Walls" unique_id=2130621767 instance=ExtResource("1_3rdnx")]
 position = Vector2(1430, -1.5276669e-12)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall11" parent="Walls" unique_id=1012947271 instance=ExtResource("1_3rdnx")]
+[node name="Wall11" type="StaticBody2D" parent="Walls" unique_id=1012947271 instance=ExtResource("1_3rdnx")]
 position = Vector2(1430, -4032)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall12" parent="Walls" unique_id=858451194 instance=ExtResource("1_3rdnx")]
+[node name="Wall12" type="StaticBody2D" parent="Walls" unique_id=858451194 instance=ExtResource("1_3rdnx")]
 position = Vector2(1860, 2.3841858e-07)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall13" parent="Walls" unique_id=604609935 instance=ExtResource("1_3rdnx")]
+[node name="Wall13" type="StaticBody2D" parent="Walls" unique_id=604609935 instance=ExtResource("1_3rdnx")]
 position = Vector2(1860, -4032)
 rotation = -1.5707964
 scale = Vector2(6.719597, 6.719597)
 
-[node name="Wall5" parent="Walls" unique_id=1042111626 instance=ExtResource("1_3rdnx")]
+[node name="Wall5" type="StaticBody2D" parent="Walls" unique_id=1042111626 instance=ExtResource("1_3rdnx")]
 position = Vector2(-0.00018310547, 2230.9998)
 scale = Vector2(6.719597, 6.719597)
 
@@ -797,52 +798,53 @@ texture = ExtResource("3_i7u70")
 [node name="Section PinBall" type="Node2D" parent="." unique_id=468064830]
 position = Vector2(0, -1728)
 
-[node name="SpinnerPlate" parent="Section PinBall" unique_id=908512480 groups=["spinner"] instance=ExtResource("3_rcs8g")]
+[node name="SpinnerPlate" type="AnimatableBody2D" parent="Section PinBall" unique_id=908512480 groups=["spinner"] instance=ExtResource("3_rcs8g")]
 
-[node name="Spinner" parent="Section PinBall" unique_id=2048722331 groups=["spinner"] instance=ExtResource("4_i7u70")]
+[node name="Spinner" type="AnimatableBody2D" parent="Section PinBall" unique_id=2048722331 groups=["spinner"] instance=ExtResource("4_i7u70")]
 position = Vector2(-320, -384)
 
-[node name="Spinner2" parent="Section PinBall" unique_id=1544976467 groups=["spinner"] instance=ExtResource("4_i7u70")]
+[node name="Spinner2" type="AnimatableBody2D" parent="Section PinBall" unique_id=1544976467 groups=["spinner"] instance=ExtResource("4_i7u70")]
 position = Vector2(320, -384)
 rotation_speed = -90.0
 
-[node name="Wall" parent="Section PinBall" unique_id=1214607554 instance=ExtResource("1_3rdnx")]
+[node name="Wall" type="StaticBody2D" parent="Section PinBall" unique_id=1214607554 instance=ExtResource("1_3rdnx")]
 position = Vector2(-672, -128)
 rotation = 1.5707964
 length = 2388.0
 
-[node name="Wall Quarter" parent="Section PinBall" unique_id=1373117824 instance=ExtResource("5_h2hy6")]
+[node name="Wall Quarter" type="StaticBody2D" parent="Section PinBall" unique_id=1373117824 instance=ExtResource("5_h2hy6")]
 position = Vector2(-400, -1320)
 rotation = -1.5707964
 outer_radius = 459.0
+arc_degrees = 90.0
 
-[node name="Wall Quarter2" parent="Section PinBall" unique_id=1239979324 instance=ExtResource("5_h2hy6")]
+[node name="Wall Quarter2" type="StaticBody2D" parent="Section PinBall" unique_id=1239979324 instance=ExtResource("5_h2hy6")]
 position = Vector2(-404, -1320)
 rotation = -1.5707964
 arc_degrees = 95.0
 
-[node name="Kicker" parent="Section PinBall" unique_id=193909028 groups=["kicker"] instance=ExtResource("6_32blk")]
+[node name="Kicker" type="Area2D" parent="Section PinBall" unique_id=193909028 groups=["kicker"] instance=ExtResource("6_32blk")]
 position = Vector2(-744, 1032)
 scale = Vector2(0.54689676, 0.54689676)
 travel_speed = 3500.0
 
-[node name="PathHint" parent="Section PinBall/Kicker" unique_id=683829977 instance=ExtResource("15_sk0n4")]
+[node name="PathHint" type="Node2D" parent="Section PinBall/Kicker" unique_id=683829977 instance=ExtResource("15_sk0n4")]
 position = Vector2(0, -69.48297)
 scale = Vector2(1.1194413, 17.13727)
 
 [node name="Path2D" type="Path2D" parent="Section PinBall/Kicker" unique_id=1076756080]
 curve = SubResource("Curve2D_vs32d")
 
-[node name="Kicker2" parent="Section PinBall" unique_id=1273932775 groups=["kicker"] instance=ExtResource("6_32blk")]
+[node name="Kicker2" type="Area2D" parent="Section PinBall" unique_id=1273932775 groups=["kicker"] instance=ExtResource("6_32blk")]
 position = Vector2(744, 1568)
 rotation = -1.5707964
 scale = Vector2(0.57344127, 0.57344127)
 
-[node name="PathHint2" parent="Section PinBall/Kicker2" unique_id=963981894 instance=ExtResource("15_sk0n4")]
+[node name="PathHint2" type="Node2D" parent="Section PinBall/Kicker2" unique_id=963981894 instance=ExtResource("15_sk0n4")]
 position = Vector2(-66.266594, -71.498184)
 scale = Vector2(1, 10.12)
 
-[node name="PathHint3" parent="Section PinBall/Kicker2" unique_id=355765635 instance=ExtResource("15_sk0n4")]
+[node name="PathHint3" type="Node2D" parent="Section PinBall/Kicker2" unique_id=355765635 instance=ExtResource("15_sk0n4")]
 position = Vector2(-1.7437515, -2594.8604)
 rotation = 1.5707964
 scale = Vector2(1, 3.39)
@@ -850,90 +852,97 @@ scale = Vector2(1, 3.39)
 [node name="Path2D" type="Path2D" parent="Section PinBall/Kicker2" unique_id=224680726]
 curve = SubResource("Curve2D_8ejb6")
 
-[node name="Orbit Spinner" parent="Section PinBall" unique_id=2011777777 groups=["spinner"] instance=ExtResource("7_finrv")]
+[node name="Orbit Spinner" type="AnimatableBody2D" parent="Section PinBall" unique_id=2011777777 groups=["spinner"] instance=ExtResource("7_finrv")]
 position = Vector2(-320, 0)
 
-[node name="Orbit Spinner2" parent="Section PinBall" unique_id=544016073 groups=["spinner"] instance=ExtResource("7_finrv")]
+[node name="Orbit Spinner2" type="AnimatableBody2D" parent="Section PinBall" unique_id=544016073 groups=["spinner"] instance=ExtResource("7_finrv")]
 position = Vector2(320, 0)
 rotation_speed = -90.0
 
-[node name="Wall2" parent="Section PinBall" unique_id=1194186037 instance=ExtResource("1_3rdnx")]
+[node name="Wall2" type="StaticBody2D" parent="Section PinBall" unique_id=1194186037 instance=ExtResource("1_3rdnx")]
 position = Vector2(-528, 760)
 rotation = 1.5707964
 
-[node name="Wall Triangle" parent="Section PinBall" unique_id=2093694238 instance=ExtResource("8_olu0q")]
+[node name="Wall Triangle" type="StaticBody2D" parent="Section PinBall" unique_id=2093694238 instance=ExtResource("8_olu0q")]
 position = Vector2(-528, 460)
 
-[node name="Target" parent="Section PinBall" unique_id=694821948 groups=["targets"] instance=ExtResource("9_wkv1p")]
+[node name="Target" type="StaticBody2D" parent="Section PinBall" unique_id=694821948 groups=["targets"] instance=ExtResource("9_wkv1p")]
 position = Vector2(-600, 1016)
 scale = Vector2(0.540624, 0.540624)
 
-[node name="Target2" parent="Section PinBall" unique_id=759441661 groups=["targets"] instance=ExtResource("9_wkv1p")]
+[node name="Target2" type="StaticBody2D" parent="Section PinBall" unique_id=759441661 groups=["targets"] instance=ExtResource("9_wkv1p")]
 position = Vector2(-600, 912)
 scale = Vector2(0.540624, 0.540624)
 
-[node name="Target3" parent="Section PinBall" unique_id=152522537 groups=["targets"] instance=ExtResource("9_wkv1p")]
+[node name="Target3" type="StaticBody2D" parent="Section PinBall" unique_id=152522537 groups=["targets"] instance=ExtResource("9_wkv1p")]
 position = Vector2(-600, 800)
 scale = Vector2(0.540624, 0.540624)
 
-[node name="Gate" parent="Section PinBall" unique_id=1792351116 instance=ExtResource("10_uohvf")]
+[node name="Gate" type="StaticBody2D" parent="Section PinBall" unique_id=1792351116 instance=ExtResource("10_uohvf")]
 position = Vector2(-600, 1080)
 length = 208.0
 
-[node name="BonusZone" parent="Section PinBall" unique_id=1043156048 groups=["bonus_zone"] instance=ExtResource("11_p8r0b")]
+[node name="BonusZone" type="Area2D" parent="Section PinBall" unique_id=1043156048 groups=["bonus_zone"] instance=ExtResource("11_p8r0b")]
 position = Vector2(-600.00006, 496)
 scale = Vector2(0.5221309, 0.5221309)
 multiplier = 8
 
-[node name="Bumper" parent="Section PinBall" unique_id=6146683 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper" type="StaticBody2D" parent="Section PinBall" unique_id=6146683 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(-320, 320)
+kick_force = 650.0
 
-[node name="MiniBumper" parent="Section PinBall" unique_id=1744981207 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
+[node name="MiniBumper" type="StaticBody2D" parent="Section PinBall" unique_id=1744981207 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
 position = Vector2(-160, 384)
+kick_force = 420.0
 
-[node name="MiniBumper2" parent="Section PinBall" unique_id=218930875 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
+[node name="MiniBumper2" type="StaticBody2D" parent="Section PinBall" unique_id=218930875 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
 position = Vector2(-96, 256)
+kick_force = 420.0
 
-[node name="Bumper2" parent="Section PinBall" unique_id=431858393 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper2" type="StaticBody2D" parent="Section PinBall" unique_id=431858393 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(0, 448)
+kick_force = 650.0
 
-[node name="MiniBumper3" parent="Section PinBall" unique_id=136863105 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
+[node name="MiniBumper3" type="StaticBody2D" parent="Section PinBall" unique_id=136863105 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
 position = Vector2(96, 256)
+kick_force = 420.0
 
-[node name="MiniBumper4" parent="Section PinBall" unique_id=1656438643 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
+[node name="MiniBumper4" type="StaticBody2D" parent="Section PinBall" unique_id=1656438643 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
 position = Vector2(160, 384)
+kick_force = 420.0
 
-[node name="Bumper3" parent="Section PinBall" unique_id=1216638219 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper3" type="StaticBody2D" parent="Section PinBall" unique_id=1216638219 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(328, 368)
+kick_force = 650.0
 
-[node name="Wall Triangle2" parent="Section PinBall" unique_id=585567824 instance=ExtResource("8_olu0q")]
+[node name="Wall Triangle2" type="StaticBody2D" parent="Section PinBall" unique_id=585567824 instance=ExtResource("8_olu0q")]
 position = Vector2(672.00006, 866)
 scale = Vector2(1.0066559, 1.0066559)
 
-[node name="Wall3" parent="Section PinBall" unique_id=578965867 instance=ExtResource("1_3rdnx")]
+[node name="Wall3" type="StaticBody2D" parent="Section PinBall" unique_id=578965867 instance=ExtResource("1_3rdnx")]
 position = Vector2(-432, 1336)
 rotation = 0.2617994
 scale = Vector2(0.99999994, 0.99999994)
 length = 550.0
 
-[node name="Wall4" parent="Section PinBall" unique_id=679956386 instance=ExtResource("1_3rdnx")]
+[node name="Wall4" type="StaticBody2D" parent="Section PinBall" unique_id=679956386 instance=ExtResource("1_3rdnx")]
 position = Vector2(432, 1336)
 rotation = -0.2617994
 scale = Vector2(0.99999994, 0.99999994)
 length = 550.0
 
-[node name="Wall5" parent="Section PinBall" unique_id=334891634 instance=ExtResource("1_3rdnx")]
+[node name="Wall5" type="StaticBody2D" parent="Section PinBall" unique_id=334891634 instance=ExtResource("1_3rdnx")]
 position = Vector2(672, 1216)
 rotation = -1.5707964
 length = 700.0
 
-[node name="Flipper" parent="Section PinBall" unique_id=31294208 instance=ExtResource("14_2grtb")]
+[node name="Flipper" type="AnimatableBody2D" parent="Section PinBall" unique_id=31294208 instance=ExtResource("14_2grtb")]
 position = Vector2(-232, 1376)
 rotation = 0.27925268
 rest_angle = 16.0
 flip_speed = 1600.0
 
-[node name="Flipper2" parent="Section PinBall" unique_id=2127925595 instance=ExtResource("14_2grtb")]
+[node name="Flipper2" type="AnimatableBody2D" parent="Section PinBall" unique_id=2127925595 instance=ExtResource("14_2grtb")]
 position = Vector2(232.00002, 1376)
 rotation = 2.86234
 flip_action = "ui_right"
@@ -941,173 +950,315 @@ rest_angle = 164.0
 active_angle = 205.0
 flip_speed = 1600.0
 
-[node name="Bumper4" parent="Section PinBall" unique_id=391720269 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper4" type="StaticBody2D" parent="Section PinBall" unique_id=391720269 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(-325, -709)
 rotation = -1.5707964
 scale = Vector2(0.88838166, 0.88838166)
+kick_force = 650.0
 
-[node name="Bumper5" parent="Section PinBall" unique_id=767437098 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper5" type="StaticBody2D" parent="Section PinBall" unique_id=767437098 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(-133.00002, -837)
 rotation = -1.5707964
 scale = Vector2(0.8883825, 0.8883825)
+kick_force = 650.0
 
-[node name="Bumper6" parent="Section PinBall" unique_id=391754233 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper6" type="StaticBody2D" parent="Section PinBall" unique_id=391754233 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(2.3841858e-07, -965)
 rotation = -1.5707964
 scale = Vector2(0.8883825, 0.8883825)
+kick_force = 650.0
 
-[node name="Bumper7" parent="Section PinBall" unique_id=1708148566 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper7" type="StaticBody2D" parent="Section PinBall" unique_id=1708148566 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(135.99998, -837)
 rotation = -1.5707964
 scale = Vector2(0.8883825, 0.8883825)
+kick_force = 650.0
 
-[node name="Bumper8" parent="Section PinBall" unique_id=1514114763 groups=["bumper"] instance=ExtResource("12_tmp7d")]
+[node name="Bumper8" type="StaticBody2D" parent="Section PinBall" unique_id=1514114763 groups=["bumper"] instance=ExtResource("12_tmp7d")]
 position = Vector2(320, -709)
 rotation = -1.5707964
 scale = Vector2(0.8883825, 0.8883825)
+kick_force = 650.0
 
-[node name="MiniBumper5" parent="Section PinBall" unique_id=49459513 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
+[node name="MiniBumper5" type="StaticBody2D" parent="Section PinBall" unique_id=49459513 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
 position = Vector2(-384, -896)
+kick_force = 420.0
 
-[node name="MiniBumper6" parent="Section PinBall" unique_id=1323564005 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
+[node name="MiniBumper6" type="StaticBody2D" parent="Section PinBall" unique_id=1323564005 groups=["mini_bumper"] instance=ExtResource("2_rcs8g")]
 position = Vector2(384, -896)
+kick_force = 420.0
 
-[node name="Wall" parent="." unique_id=312405562 instance=ExtResource("1_3rdnx")]
+[node name="Wall" type="StaticBody2D" parent="." unique_id=312405562 instance=ExtResource("1_3rdnx")]
 position = Vector2(528, -496)
 rotation = -1.5707964
 length = 100.0
 thickness = 10.0
 
-[node name="Wall2" parent="." unique_id=1642106922 instance=ExtResource("1_3rdnx")]
+[node name="Wall2" type="StaticBody2D" parent="." unique_id=1642106922 instance=ExtResource("1_3rdnx")]
 position = Vector2(-416, -712)
 rotation = -1.5707964
 length = 255.0
 thickness = 10.0
 
-[node name="Wall3" parent="." unique_id=300008276 instance=ExtResource("1_3rdnx")]
+[node name="Wall3" type="StaticBody2D" parent="." unique_id=300008276 instance=ExtResource("1_3rdnx")]
 position = Vector2(-328, -664)
 rotation = -1.5707964
 length = 255.0
 thickness = 10.0
 
-[node name="Wall4" parent="." unique_id=2067900874 instance=ExtResource("1_3rdnx")]
+[node name="Wall4" type="StaticBody2D" parent="." unique_id=2067900874 instance=ExtResource("1_3rdnx")]
 position = Vector2(-232, -616)
 rotation = -1.5707964
 length = 255.0
 thickness = 10.0
 
-[node name="TeleportExit" parent="." unique_id=1992256586 instance=ExtResource("17_exit")]
+[node name="TeleportExit" type="Area2D" parent="." unique_id=1992256586 instance=ExtResource("17_exit")]
 position = Vector2(0, -4032)
 randomize_x = true
 random_x_range = 5.0
 visible_in_game = false
 
-[node name="TeleportExit4" parent="." unique_id=1187491670 instance=ExtResource("17_exit")]
+[node name="TeleportExit4" type="Area2D" parent="." unique_id=1187491670 instance=ExtResource("17_exit")]
 position = Vector2(-744, -3880)
 randomize_x = true
 random_x_range = 5.0
 visible_in_game = false
 
-[node name="TeleportEntry" parent="." unique_id=94244430 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry" type="Area2D" parent="." unique_id=94244430 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(584, -487.99997)
 scale = Vector2(0.62973726, 0.62973726)
 exit = NodePath("../TeleportExit")
 
-[node name="Wall Semicircle" parent="." unique_id=650577891 instance=ExtResource("18_j6t84")]
+[node name="Wall Semicircle" type="StaticBody2D" parent="." unique_id=650577891 instance=ExtResource("18_j6t84")]
 position = Vector2(-113, -960)
 outer_radius = 64.0
 thickness = 16.0
 
-[node name="Wall Semicircle5" parent="." unique_id=474202709 instance=ExtResource("18_j6t84")]
+[node name="Wall Semicircle5" type="StaticBody2D" parent="." unique_id=474202709 instance=ExtResource("18_j6t84")]
 position = Vector2(-224, -960)
 outer_radius = 64.0
 thickness = 16.0
 
-[node name="Wall Semicircle3" parent="." unique_id=173640987 instance=ExtResource("18_j6t84")]
+[node name="Wall Semicircle3" type="StaticBody2D" parent="." unique_id=173640987 instance=ExtResource("18_j6t84")]
 position = Vector2(112, -960)
 outer_radius = 64.0
 thickness = 16.0
 
-[node name="Wall Semicircle4" parent="." unique_id=1489453107 instance=ExtResource("18_j6t84")]
+[node name="Wall Semicircle4" type="StaticBody2D" parent="." unique_id=1489453107 instance=ExtResource("18_j6t84")]
 position = Vector2(224, -960)
 outer_radius = 64.0
 thickness = 16.0
 
-[node name="TeleportEntry2" parent="." unique_id=1765347335 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry2" type="Area2D" parent="." unique_id=1765347335 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(0, -976.00006)
 scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit")
 
-[node name="TeleportEntry4" parent="." unique_id=2021822010 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry4" type="Area2D" parent="." unique_id=2021822010 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(-112.99999, -976.00006)
 scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit3")
 
-[node name="TeleportEntry5" parent="." unique_id=1123028480 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry5" type="Area2D" parent="." unique_id=1123028480 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(-224, -976.00006)
 scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit2")
 
-[node name="TeleportEntry6" parent="." unique_id=1586720720 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry6" type="Area2D" parent="." unique_id=1586720720 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(111.999985, -976.00006)
 scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit4")
 
-[node name="TeleportEntry7" parent="." unique_id=1956346800 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry7" type="Area2D" parent="." unique_id=1956346800 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(224, -976.00006)
 scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit5")
 
-[node name="Wall Semicircle2" parent="." unique_id=232766287 instance=ExtResource("18_j6t84")]
+[node name="Wall Semicircle2" type="StaticBody2D" parent="." unique_id=232766287 instance=ExtResource("18_j6t84")]
 position = Vector2(0, -960)
 outer_radius = 64.0
 thickness = 16.0
 
-[node name="TeleportEntry3" parent="." unique_id=2045684181 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
+[node name="TeleportEntry3" type="Area2D" parent="." unique_id=2045684181 node_paths=PackedStringArray("exit") instance=ExtResource("16_entry")]
 position = Vector2(0, -976.00006)
 scale = Vector2(0.44624245, 0.44624245)
 exit = NodePath("../TeleportExit")
 
-[node name="BonusZone" parent="." unique_id=1717154488 instance=ExtResource("11_p8r0b")]
+[node name="BonusZone" type="Area2D" parent="." unique_id=1717154488 groups=["bonus_zone"] instance=ExtResource("11_p8r0b")]
 position = Vector2(-458, -680.00006)
 scale = Vector2(0.5114617, 0.5114617)
 
-[node name="BonusZone2" parent="." unique_id=1836122405 instance=ExtResource("11_p8r0b")]
+[node name="BonusZone2" type="Area2D" parent="." unique_id=1836122405 groups=["bonus_zone"] instance=ExtResource("11_p8r0b")]
 position = Vector2(-372, -643.00006)
 scale = Vector2(0.5114617, 0.5114617)
 multiplier = 4
 
-[node name="BonusZone3" parent="." unique_id=334076686 instance=ExtResource("11_p8r0b")]
+[node name="BonusZone3" type="Area2D" parent="." unique_id=334076686 groups=["bonus_zone"] instance=ExtResource("11_p8r0b")]
 position = Vector2(-280.00003, -608.00006)
 scale = Vector2(0.5114617, 0.5114617)
 multiplier = 6
 
-[node name="Drain" parent="." unique_id=612936136 instance=ExtResource("19_fsbei")]
+[node name="Drain" type="Area2D" parent="." unique_id=612936136 instance=ExtResource("19_fsbei")]
 position = Vector2(0, -224)
 
-[node name="Loop" parent="." unique_id=280732249 instance=ExtResource("20_8ry2m")]
+[node name="Loop" type="StaticBody2D" parent="." unique_id=280732249 groups=["loop"] instance=ExtResource("20_8ry2m")]
 position = Vector2(360, -696)
 rotation = -0.7853982
 scale = Vector2(0.3284279, 0.3284279)
 
-[node name="Wall Quarter" parent="." unique_id=1752369355 instance=ExtResource("5_h2hy6")]
+[node name="Wall Quarter" type="StaticBody2D" parent="." unique_id=1752369355 instance=ExtResource("5_h2hy6")]
 position = Vector2(-400, -3896)
 rotation = 3.1415927
 outer_radius = 450.0
+arc_degrees = 90.0
 
-[node name="TeleportExit2" parent="." unique_id=1519678267 instance=ExtResource("17_exit")]
+[node name="TeleportExit2" type="Area2D" parent="." unique_id=1519678267 instance=ExtResource("17_exit")]
 position = Vector2(0, -320)
 randomize_x = true
 random_x_range = 5.0
 visible_in_game = false
 
-[node name="TeleportExit5" parent="." unique_id=1013723430 instance=ExtResource("17_exit")]
+[node name="TeleportExit5" type="Area2D" parent="." unique_id=1013723430 instance=ExtResource("17_exit")]
 position = Vector2(320, -736)
 scale = Vector2(0.477801, 0.477801)
 randomize_x = true
 random_x_range = 5.0
 visible_in_game = false
 
-[node name="TeleportExit3" parent="." unique_id=2072968704 instance=ExtResource("17_exit")]
+[node name="TeleportExit3" type="Area2D" parent="." unique_id=2072968704 instance=ExtResource("17_exit")]
 position = Vector2(-592, -1328)
 visible_in_game = false
+
+[node name="Score Bins" type="Node2D" parent="." unique_id=453765993]
+
+[node name="Bin 1" type="Area2D" parent="Score Bins" unique_id=719680074 instance=ExtResource("36_6jo4j")]
+position = Vector2(-720, 1956)
+multiplier = 8
+
+[node name="Bin 2" type="Area2D" parent="Score Bins" unique_id=1813081377 instance=ExtResource("36_6jo4j")]
+position = Vector2(-600, 1956)
+multiplier = 8
+
+[node name="Bin 3" type="Area2D" parent="Score Bins" unique_id=1890278139 instance=ExtResource("36_6jo4j")]
+position = Vector2(-480, 1956)
+multiplier = 4
+
+[node name="Bin 4" type="Area2D" parent="Score Bins" unique_id=316281990 instance=ExtResource("36_6jo4j")]
+position = Vector2(-360, 1956)
+multiplier = 4
+
+[node name="Bin 5" type="Area2D" parent="Score Bins" unique_id=1454919166 instance=ExtResource("36_6jo4j")]
+position = Vector2(-240, 1956)
+
+[node name="Bin 6" type="Area2D" parent="Score Bins" unique_id=1741679918 instance=ExtResource("36_6jo4j")]
+position = Vector2(-120, 1956)
+
+[node name="Bin 7" type="Area2D" parent="Score Bins" unique_id=1601738001 instance=ExtResource("36_6jo4j")]
+position = Vector2(0, 1956)
+multiplier = 1
+
+[node name="Bin 8" type="Area2D" parent="Score Bins" unique_id=1936543479 instance=ExtResource("36_6jo4j")]
+position = Vector2(120, 1956)
+
+[node name="Bin 9" type="Area2D" parent="Score Bins" unique_id=1261632251 instance=ExtResource("36_6jo4j")]
+position = Vector2(240, 1956)
+
+[node name="Bin 10" type="Area2D" parent="Score Bins" unique_id=1567090615 instance=ExtResource("36_6jo4j")]
+position = Vector2(360, 1956)
+multiplier = 4
+
+[node name="Bin 11" type="Area2D" parent="Score Bins" unique_id=304267781 instance=ExtResource("36_6jo4j")]
+position = Vector2(480, 1956)
+multiplier = 4
+
+[node name="Bin 12" type="Area2D" parent="Score Bins" unique_id=17784286 instance=ExtResource("36_6jo4j")]
+position = Vector2(600, 1956)
+multiplier = 8
+
+[node name="Bin 13" type="Area2D" parent="Score Bins" unique_id=1013340357 instance=ExtResource("36_6jo4j")]
+position = Vector2(720, 1956)
+multiplier = 8
+
+[node name="Divider 1" type="StaticBody2D" parent="Score Bins" unique_id=263859884 instance=ExtResource("1_3rdnx")]
+position = Vector2(-780, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 2" type="StaticBody2D" parent="Score Bins" unique_id=982600216 instance=ExtResource("1_3rdnx")]
+position = Vector2(-660, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 3" type="StaticBody2D" parent="Score Bins" unique_id=480176102 instance=ExtResource("1_3rdnx")]
+position = Vector2(-540, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 4" type="StaticBody2D" parent="Score Bins" unique_id=1176570049 instance=ExtResource("1_3rdnx")]
+position = Vector2(-420, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 5" type="StaticBody2D" parent="Score Bins" unique_id=1980212838 instance=ExtResource("1_3rdnx")]
+position = Vector2(-300, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 6" type="StaticBody2D" parent="Score Bins" unique_id=236806467 instance=ExtResource("1_3rdnx")]
+position = Vector2(-180, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 7" type="StaticBody2D" parent="Score Bins" unique_id=743572623 instance=ExtResource("1_3rdnx")]
+position = Vector2(-60, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 8" type="StaticBody2D" parent="Score Bins" unique_id=868196080 instance=ExtResource("1_3rdnx")]
+position = Vector2(60, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 9" type="StaticBody2D" parent="Score Bins" unique_id=1348995409 instance=ExtResource("1_3rdnx")]
+position = Vector2(180, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 10" type="StaticBody2D" parent="Score Bins" unique_id=1898082965 instance=ExtResource("1_3rdnx")]
+position = Vector2(300, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 11" type="StaticBody2D" parent="Score Bins" unique_id=200909320 instance=ExtResource("1_3rdnx")]
+position = Vector2(420, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 12" type="StaticBody2D" parent="Score Bins" unique_id=1604312606 instance=ExtResource("1_3rdnx")]
+position = Vector2(540, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 13" type="StaticBody2D" parent="Score Bins" unique_id=449088471 instance=ExtResource("1_3rdnx")]
+position = Vector2(660, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0
+
+[node name="Divider 14" type="StaticBody2D" parent="Score Bins" unique_id=315981740 instance=ExtResource("1_3rdnx")]
+position = Vector2(780, 1946)
+rotation = 1.5707964
+length = 140.0
+thickness = 8.0

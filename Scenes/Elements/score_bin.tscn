@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://burtlvnmq3pa0" path="res://Scripts/score_bin.gd" id="1_y8hs0"]
+[ext_resource type="Texture2D" uid="uid://b7f15h7h3a4v3" path="res://Sprites/score_bin.svg" id="2_u40t8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tj47l"]
+size = Vector2(120, 120)
+
+[node name="ScoreBin" type="Area2D" unique_id=719680074]
+script = ExtResource("1_y8hs0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=133220456]
+shape = SubResource("RectangleShape2D_tj47l")
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=2116147372]
+texture = ExtResource("2_u40t8")
+
+[node name="Label" type="Label" parent="." unique_id=612448910]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
