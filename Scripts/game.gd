@@ -7,6 +7,11 @@ const SPAWN_SPREAD_MIN := 60.0
 const SPAWN_SPREAD_MAX := 220.0
 const CAMERA_SPEED := 5.0
 const PICKER_SPEED := 1400.0
+const SHAKE_MAX_OFFSET := 34.0
+const SHAKE_MAX_ROTATION := 0.012
+const SHAKE_DECAY := 4.0
+const SHAKE_SMOOTH := 22.0
+const SHAKE_REROLL := 0.06
 
 @onready var _camera := $Camera2D as Camera2D
 @onready var _score_label := $UI/Score as Label
@@ -20,11 +25,19 @@ var _score := 0
 var _prev_ball_position := Vector2.ZERO
 var _physics_ball_position := Vector2.ZERO
 var _tracking_ball := false
+var _camera_y := 0.0
+var _shake_trauma := 0.0
+var _shake_offset := Vector2.ZERO
+var _shake_rotation := 0.0
+var _shake_target := Vector2.ZERO
+var _shake_rotation_target := 0.0
+var _shake_reroll := 0.0
 
 
 func _ready() -> void:
 	randomize()
 	add_to_group("score_manager")
+	_camera_y = _camera.position.y
 	_spawn_ball()
 
 
@@ -51,15 +64,44 @@ func _process(delta: float) -> void:
 	if _picking:
 		_update_picker(delta)
 		return
-	_camera.position.x = 0.0
 	if not (is_instance_valid(_current_ball) and _tracking_ball):
+		_camera.position = _apply_shake(Vector2(0.0, _camera_y), delta)
 		return
 	var fraction := 1.0
 	if Engine.has_method("get_physics_interpolation_fraction"):
 		fraction = Engine.get_physics_interpolation_fraction()
 	var ball_render := _prev_ball_position.lerp(_physics_ball_position, clampf(fraction, 0.0, 1.0))
 	var weight := 1.0 - exp(-CAMERA_SPEED * delta)
-	_camera.position.y = lerpf(_camera.position.y, ball_render.y, weight)
+	_camera_y = lerpf(_camera_y, ball_render.y, weight)
+	_camera.position = _apply_shake(Vector2(0.0, _camera_y), delta)
+
+
+func _apply_shake(base: Vector2, delta: float) -> Vector2:
+	var weight := clampf(delta * SHAKE_SMOOTH, 0.0, 1.0)
+	if _shake_trauma <= 0.0:
+		_shake_offset = _shake_offset.lerp(Vector2.ZERO, weight)
+		_shake_rotation = lerpf(_shake_rotation, 0.0, weight)
+		if _shake_offset.length() < 0.05 and absf(_shake_rotation) < 0.0005:
+			_shake_offset = Vector2.ZERO
+			_shake_rotation = 0.0
+		_camera.rotation = _shake_rotation
+		return base + _shake_offset
+	_shake_trauma = maxf(_shake_trauma - SHAKE_DECAY * delta, 0.0)
+	_shake_reroll -= delta
+	if _shake_reroll <= 0.0:
+		_shake_reroll = SHAKE_REROLL
+		var power := _shake_trauma * _shake_trauma
+		_shake_target = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) \
+				* SHAKE_MAX_OFFSET * power
+		_shake_rotation_target = randf_range(-1.0, 1.0) * SHAKE_MAX_ROTATION * power
+	_shake_offset = _shake_offset.lerp(_shake_target, weight)
+	_shake_rotation = lerpf(_shake_rotation, _shake_rotation_target, weight)
+	_camera.rotation = _shake_rotation
+	return base + _shake_offset
+
+
+func add_shake(amount: float) -> void:
+	_shake_trauma = minf(_shake_trauma + clampf(amount, 0.0, 1.0), 1.0)
 
 
 func _spawn_ball() -> void:
@@ -84,6 +126,7 @@ func award_points(points: int, world_position: Vector2) -> void:
 	_score += points
 	_score_label.text = str(_score)
 	_spawn_points_popup(world_position, points)
+	add_shake(clampf(float(points) / 900.0 + 0.18, 0.18, 0.45))
 
 
 func _on_ball_touched(node: Node) -> void:
