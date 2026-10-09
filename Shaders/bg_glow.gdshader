@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
 uniform vec4 base_color : source_color = vec4(0.045, 0.05, 0.085, 1.0);
-uniform float speed : hint_range(0.0, 0.5) = 0.055;
+uniform float speed : hint_range(0.0, 0.5) = 0.16;
 uniform float band_width : hint_range(0.05, 1.0) = 0.3;
 uniform float glow_strength : hint_range(0.0, 2.0) = 0.5;
 uniform float core_strength : hint_range(0.0, 2.0) = 0.35;
@@ -23,7 +23,7 @@ void fragment() {
 	float along = (UV.x - UV.y) * 0.5 + 0.5;
 	float across = (UV.x + UV.y) * 0.5;
 	float sweep = sin(TIME * speed * 6.28318) * 0.5 + 0.5;
-	float center = mix(-band_width, 1.0 + band_width, sweep);
+	float center = mix(-band_width * 0.25, 1.0 + band_width * 0.25, sweep);
 	float dist = abs(across - center);
 	float glow = 1.0 - smoothstep(0.0, band_width, dist);
 	float core = 1.0 - smoothstep(0.0, band_width * 0.22, dist);

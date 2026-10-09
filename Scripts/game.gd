@@ -23,8 +23,8 @@ const STAT_NAMES := {
 	"teleport": "Телепортов",
 }
 
-const COMBO_MIN := 3
-const COMBO_WINDOW := 0.7
+const COMBO_MIN := 4
+const COMBO_WINDOW := 0.6
 const FLAME_SPEED_JUMP := 350.0
 const TRAIL_MIN_SPEED := 160.0
 const TRAIL_LENGTH := 18
@@ -50,9 +50,8 @@ const GROUP_COLORS := {
 
 @export var stats_delay := 1.2
 @export var stats_duration := 6.0
-@export var xp_base := 250
-@export var xp_growth := 200
-@export var choice_count := 3
+@export var xp_base := 1000
+@export var xp_growth := 800
 @export var camera_offset := Vector2(400.0, 0.0)
 @export var confetti_points_threshold := 300
 const SHAKE_MAX_OFFSET := 34.0
@@ -103,11 +102,7 @@ var _rain_cooldown := 0.0
 var _level := 0
 var _xp := 0
 var _xp_next := 0
-var _pending_choices := 0
-var _choosing := false
-var _choice_panel: PanelContainer
-var _choice_title: Label
-var _choice_buttons: Array[Button] = []
+var _ring_cooldown := 0.0
 
 
 func _ready() -> void:
@@ -115,7 +110,6 @@ func _ready() -> void:
 	add_to_group("score_manager")
 	_camera_y = _camera.position.y
 	_build_stats_panel()
-	_build_choice_panel()
 	_fx = FX_SCENE.instantiate() as Fx
 	add_child(_fx)
 	_build_trail()
@@ -127,10 +121,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var key := (event as InputEventKey).physical_keycode
-	if _choosing:
-		if key >= KEY_1 and key <= KEY_9:
-			_on_choice(key - KEY_1)
-		return
 	if key == KEY_T:
 		_toggle_picker()
 	elif key == KEY_R and not _picking:
@@ -160,6 +150,7 @@ func _process(delta: float) -> void:
 	_hitstop_cooldown = maxf(_hitstop_cooldown - delta, 0.0)
 	_spark_cooldown = maxf(_spark_cooldown - delta, 0.0)
 	_rain_cooldown = maxf(_rain_cooldown - delta, 0.0)
+	_ring_cooldown = maxf(_ring_cooldown - delta, 0.0)
 	if _picking:
 		_update_picker(delta)
 		return
@@ -234,14 +225,15 @@ func award_points(points: int, world_position: Vector2) -> void:
 		return
 	_score += points
 	_run_score += points
-	_spawn_points_popup(world_position, points)
+	if points >= 25:
+		_spawn_points_popup(world_position, points)
 	_add_xp(points)
 	if _level >= FX_LEVEL_RAIN and _rain_cooldown <= 0.0:
-		_rain_cooldown = 0.35
-		var rain_points := int(float(points) * minf(1.0, 0.3 + 0.15 * float(_level)))
+		_rain_cooldown = 0.8
+		var rain_points := int(float(points) * minf(1.0, 0.2 + 0.08 * float(_level)))
 		_fx.play_coin_rain(rain_points)
 	_bump_combo(world_position)
-	if points >= 50:
+	if points >= 100:
 		_pulse_score_label()
 	if points >= confetti_points_threshold:
 		_play_big_win(world_position)
@@ -451,7 +443,7 @@ func _tick_ball_effects(delta: float) -> void:
 	_flame_cooldown = maxf(_flame_cooldown - delta, 0.0)
 	if _level >= FX_LEVEL_FLAME and speed - _prev_speed > FLAME_SPEED_JUMP \
 			and _flame_cooldown <= 0.0:
-		_flame_cooldown = 0.2
+		_flame_cooldown = 0.5
 		_fx.play_flame(_world_to_screen(_current_ball.global_position))
 	_prev_speed = speed
 	_update_trail(speed)
@@ -492,10 +484,11 @@ func _update_trail(speed: float) -> void:
 func _pulse_hit(group: String) -> void:
 	if not is_instance_valid(_current_ball) or _spark_cooldown > 0.0:
 		return
-	_spark_cooldown = 0.12
+	_spark_cooldown = 0.3
 	var at := _world_to_screen(_current_ball.global_position)
 	_fx.play_sparks(at, SPARK_COLOR)
-	if _level >= FX_LEVEL_RING:
+	if _level >= FX_LEVEL_RING and _ring_cooldown <= 0.0:
+		_ring_cooldown = 0.45
 		var color: Color = GROUP_COLORS.get(group, Color.WHITE)
 		_fx.play_shockwave(at, 26.0, color, 3.0)
 
@@ -592,68 +585,3 @@ func _add_xp(points: int) -> void:
 	_xp -= _xp_next
 	_level += 1
 	_xp_next += xp_growth
-	_pending_choices += 1
-	if not _choosing:
-		_show_choices()
-
-
-func _build_choice_panel() -> void:
-	_choice_panel = PanelContainer.new()
-	_choice_panel.name = "Choice Panel"
-	_choice_panel.visible = false
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.07, 0.12, 0.94)
-	style.border_color = Color(0.4, 0.75, 1.0, 0.7)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
-	style.content_margin_left = 26.0
-	style.content_margin_right = 26.0
-	style.content_margin_top = 18.0
-	style.content_margin_bottom = 18.0
-	_choice_panel.add_theme_stylebox_override("panel", style)
-	($UI as CanvasLayer).add_child(_choice_panel)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	_choice_panel.add_child(box)
-
-	_choice_title = Label.new()
-	_choice_title.text = "НОВЫЙ УРОВЕНЬ"
-	_choice_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_choice_title.add_theme_font_size_override("font_size", 26)
-	_choice_title.add_theme_color_override("font_color", Color(0.6, 0.9, 1.0))
-	box.add_child(_choice_title)
-
-	var hint := Label.new()
-	hint.text = "Варианты улучшений добавим позже — выбери любой"
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 15)
-	hint.add_theme_color_override("font_color", Color(0.75, 0.78, 0.85))
-	box.add_child(hint)
-
-	for i in choice_count:
-		var button := Button.new()
-		button.text = "Вариант %d   [%d]" % [i + 1, i + 1]
-		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_font_size_override("font_size", 20)
-		button.pressed.connect(_on_choice.bind(i))
-		box.add_child(button)
-		_choice_buttons.append(button)
-
-
-func _show_choices() -> void:
-	if _choosing or _pending_choices <= 0:
-		return
-	_choosing = true
-	_choice_title.text = "НОВЫЙ УРОВЕНЬ %d" % _level
-	_choice_panel.visible = true
-	_choice_panel.reset_size()
-	_choice_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-
-
-func _on_choice(_index: int) -> void:
-	_pending_choices = maxi(_pending_choices - 1, 0)
-	_choosing = false
-	_choice_panel.visible = false
-	if _pending_choices > 0:
-		_show_choices()

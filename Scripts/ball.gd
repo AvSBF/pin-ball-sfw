@@ -3,7 +3,7 @@ extends RigidBody2D
 const STUCK_TIME := 2.0
 const STUCK_DISTANCE := 6.0
 
-@export var max_speed := 2800.0
+@export var max_speed := 1900.0
 @export var max_spin := 7.0
 @export var park_y := 1900.0
 @export var stuck_push_min := 700.0
