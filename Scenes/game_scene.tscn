@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ce71dyw5wq6ar" path="res://Scenes/field_v2.tscn" id="2_b6fju"]
 [ext_resource type="Script" uid="uid://251kpcuov0tg" path="res://Scripts/game.gd" id="2_game"]
+[ext_resource type="Script" uid="uid://bifx6xaxvrxf" path="res://Scripts/events_controller.gd" id="3_events"]
 
 [node name="Game Scene" type="Node2D" unique_id=2002594137]
 script = ExtResource("2_game")
@@ -45,3 +46,6 @@ theme_override_font_sizes/font_size = 34
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Events Controller" type="Node" parent="."]
+script = ExtResource("3_events")

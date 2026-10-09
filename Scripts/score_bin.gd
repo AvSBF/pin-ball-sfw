@@ -14,6 +14,7 @@ const PALETTE := {
 	16: Color(1.0, 0.4, 0.35),
 }
 const DEFAULT_COLOR := Color(0.6, 0.75, 0.95)
+const RESPAWN_COLOR := Color(0.35, 0.95, 1.0)
 const BOX_FILL := 0.72
 
 @export var multiplier := 2:
@@ -25,30 +26,67 @@ const BOX_FILL := 0.72
 	set(value):
 		custom_color = value
 		_update_visual()
+@export var respawn_ball := false:
+	set(value):
+		respawn_ball = value
+		_update_visual()
+@export var dampen_bounce := true
 @export var award_cooldown := 1.5
 
 var _cooldown := 0.0
+var _temporary := 0.0
 
 
 func _ready() -> void:
+	add_to_group("score_bins")
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 	_update_visual()
 
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	if _temporary > 0.0:
+		_temporary -= delta
+		if _temporary <= 0.0:
+			_despawn()
+
+
+func temporary(lifetime: float) -> void:
+	_temporary = lifetime
+
+
+func _despawn() -> void:
+	monitoring = false
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(queue_free)
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if _cooldown > 0.0 or not (body is RigidBody2D):
+	if not (body is RigidBody2D):
+		return
+	if dampen_bounce and body.has_method("set_bounce"):
+		body.call("set_bounce", 0.0)
+	if _cooldown > 0.0:
 		return
 	_cooldown = award_cooldown
 	var points := base_points * multiplier
 	var manager := get_tree().get_first_node_in_group("score_manager")
 	if manager != null:
+		manager.note_hit("bin")
 		manager.award_points(points, global_position)
 	awarded.emit(points)
 	flash()
+	if multiplier >= 2 and manager != null:
+		manager.flash_text(global_position, "x%d!" % multiplier)
+	if respawn_ball and manager != null:
+		manager.respawn_ball()
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if dampen_bounce and body.has_method("reset_bounce"):
+		body.call("reset_bounce")
 
 
 func set_multiplier(value: int) -> void:
@@ -75,6 +113,8 @@ func flash() -> void:
 func _accent() -> Color:
 	if custom_color.a > 0.0:
 		return custom_color
+	if respawn_ball:
+		return RESPAWN_COLOR
 	return PALETTE.get(multiplier, DEFAULT_COLOR)
 
 
@@ -85,7 +125,7 @@ func _update_visual() -> void:
 	if plate != null:
 		plate.modulate = accent
 	if label != null:
-		label.text = "x%d" % multiplier
+		label.text = "НАВЕРХ" if respawn_ball else "x%d" % multiplier
 		label.add_theme_color_override("font_color", accent)
 		_fit_text(label)
 

@@ -2,11 +2,59 @@ extends Node2D
 
 const BALL_SCENE := preload("res://Scenes/ball.tscn")
 const SCORE_RULES := preload("res://Resources/score_rules.tres")
+const FX_SCENE := preload("res://Scenes/fx.tscn")
 const SPAWN_POSITION := Vector2(0, -3600)
 const SPAWN_SPREAD_MIN := 60.0
 const SPAWN_SPREAD_MAX := 220.0
 const CAMERA_SPEED := 5.0
 const PICKER_SPEED := 1400.0
+const STAT_NAMES := {
+	"bounces": "Баунсов",
+	"peg": "Пегов",
+	"bumper": "Бамперов",
+	"mini_bumper": "Мини-бамперов",
+	"targets": "Таргетов",
+	"bonus_zone": "Бонус-зон",
+	"spinner": "Вертушек",
+	"loop": "Петель",
+	"kicker": "Кикеров",
+	"lift": "Лифтов",
+	"bin": "Корзин",
+	"teleport": "Телепортов",
+}
+
+const COMBO_MIN := 3
+const COMBO_WINDOW := 0.7
+const FLAME_SPEED_JUMP := 350.0
+const TRAIL_MIN_SPEED := 160.0
+const TRAIL_LENGTH := 18
+const FX_LEVEL_RAIN := 1
+const FX_LEVEL_RING := 2
+const FX_LEVEL_COMBO := 2
+const FX_LEVEL_FLAME := 2
+const FX_LEVEL_BIG := 3
+const FX_LEVEL_HITSTOP := 4
+const SPARK_COLOR := Color(1.0, 0.88, 0.45)
+const GROUP_COLORS := {
+	"peg": Color(0.55, 0.85, 1.0),
+	"bumper": Color(1.0, 0.62, 0.3),
+	"mini_bumper": Color(1.0, 0.85, 0.35),
+	"targets": Color(0.5, 1.0, 0.6),
+	"bonus_zone": Color(0.45, 0.65, 1.0),
+	"spinner": Color(0.8, 0.55, 1.0),
+	"loop": Color(1.0, 0.45, 0.85),
+	"kicker": Color(1.0, 0.4, 0.35),
+	"lift": Color(0.6, 1.0, 0.5),
+	"bin": Color(1.0, 0.85, 0.35),
+}
+
+@export var stats_delay := 1.2
+@export var stats_duration := 6.0
+@export var xp_base := 250
+@export var xp_growth := 200
+@export var choice_count := 3
+@export var camera_offset := Vector2(400.0, 0.0)
+@export var confetti_points_threshold := 300
 const SHAKE_MAX_OFFSET := 34.0
 const SHAKE_MAX_ROTATION := 0.012
 const SHAKE_DECAY := 4.0
@@ -32,24 +80,64 @@ var _shake_rotation := 0.0
 var _shake_target := Vector2.ZERO
 var _shake_rotation_target := 0.0
 var _shake_reroll := 0.0
+var _run_stats := {}
+var _run_score := 0
+var _stats_scheduled := false
+var _stats_showing := false
+var _stats_timer := 0.0
+var _stats_snapshot := {}
+var _stats_score_snapshot := 0
+var _stats_panel: PanelContainer
+var _stats_label: Label
+var _fx: Fx
+var _combo := 0
+var _combo_timer := 0.0
+var _score_shown := 0
+var _prev_speed := 0.0
+var _flame_cooldown := 0.0
+var _hitstop_cooldown := 0.0
+var _score_tween: Tween
+var _trail: Line2D
+var _spark_cooldown := 0.0
+var _rain_cooldown := 0.0
+var _level := 0
+var _xp := 0
+var _xp_next := 0
+var _pending_choices := 0
+var _choosing := false
+var _choice_panel: PanelContainer
+var _choice_title: Label
+var _choice_buttons: Array[Button] = []
 
 
 func _ready() -> void:
 	randomize()
 	add_to_group("score_manager")
 	_camera_y = _camera.position.y
+	_build_stats_panel()
+	_build_choice_panel()
+	_fx = FX_SCENE.instantiate() as Fx
+	add_child(_fx)
+	_build_trail()
+	_xp_next = xp_base
 	_spawn_ball()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode == KEY_T:
-			_toggle_picker()
-		elif event.physical_keycode == KEY_R and not _picking:
-			_spawn_ball()
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	var key := (event as InputEventKey).physical_keycode
+	if _choosing:
+		if key >= KEY_1 and key <= KEY_9:
+			_on_choice(key - KEY_1)
+		return
+	if key == KEY_T:
+		_toggle_picker()
+	elif key == KEY_R and not _picking:
+		_spawn_ball()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_current_ball):
 		_tracking_ball = false
 		return
@@ -58,14 +146,25 @@ func _physics_process(_delta: float) -> void:
 	_tracking_ball = true
 	_prev_ball_position = _physics_ball_position
 	_physics_ball_position = _current_ball.global_position
+	_tick_ball_effects(delta)
+	if _current_ball.sleeping and not _stats_scheduled:
+		_schedule_stats()
 
 
 func _process(delta: float) -> void:
+	_tick_stats(delta)
+	_tick_score_display(delta)
+	_combo_timer = maxf(_combo_timer - delta, 0.0)
+	if _combo_timer <= 0.0:
+		_combo = 0
+	_hitstop_cooldown = maxf(_hitstop_cooldown - delta, 0.0)
+	_spark_cooldown = maxf(_spark_cooldown - delta, 0.0)
+	_rain_cooldown = maxf(_rain_cooldown - delta, 0.0)
 	if _picking:
 		_update_picker(delta)
 		return
 	if not (is_instance_valid(_current_ball) and _tracking_ball):
-		_camera.position = _apply_shake(Vector2(0.0, _camera_y), delta)
+		_camera.position = _apply_shake(Vector2(camera_offset.x, _camera_y), delta)
 		return
 	var fraction := 1.0
 	if Engine.has_method("get_physics_interpolation_fraction"):
@@ -73,7 +172,7 @@ func _process(delta: float) -> void:
 	var ball_render := _prev_ball_position.lerp(_physics_ball_position, clampf(fraction, 0.0, 1.0))
 	var weight := 1.0 - exp(-CAMERA_SPEED * delta)
 	_camera_y = lerpf(_camera_y, ball_render.y, weight)
-	_camera.position = _apply_shake(Vector2(0.0, _camera_y), delta)
+	_camera.position = _apply_shake(Vector2(camera_offset.x, _camera_y), delta)
 
 
 func _apply_shake(base: Vector2, delta: float) -> Vector2:
@@ -105,6 +204,16 @@ func add_shake(amount: float) -> void:
 
 
 func _spawn_ball() -> void:
+	if not _run_stats.is_empty():
+		_schedule_stats()
+	_run_stats.clear()
+	_run_score = 0
+	_prev_speed = 0.0
+	_flame_cooldown = 0.0
+	_combo = 0
+	_combo_timer = 0.0
+	if _trail != null:
+		_trail.clear_points()
 	_clear_balls()
 	_current_ball = BALL_SCENE.instantiate() as RigidBody2D
 	if _use_custom_spawn:
@@ -124,12 +233,37 @@ func award_points(points: int, world_position: Vector2) -> void:
 	if points <= 0:
 		return
 	_score += points
-	_score_label.text = str(_score)
+	_run_score += points
 	_spawn_points_popup(world_position, points)
+	_add_xp(points)
+	if _level >= FX_LEVEL_RAIN and _rain_cooldown <= 0.0:
+		_rain_cooldown = 0.35
+		var rain_points := int(float(points) * minf(1.0, 0.3 + 0.15 * float(_level)))
+		_fx.play_coin_rain(rain_points)
+	_bump_combo(world_position)
+	if points >= 50:
+		_pulse_score_label()
+	if points >= confetti_points_threshold:
+		_play_big_win(world_position)
 	add_shake(clampf(float(points) / 900.0 + 0.18, 0.18, 0.45))
 
 
+func respawn_ball() -> void:
+	if _level >= FX_LEVEL_BIG:
+		_fx.play_heart_rain(600)
+	_spawn_ball()
+
+
+func note_hit(kind: String) -> void:
+	_run_stats[kind] = int(_run_stats.get(kind, 0)) + 1
+
+
 func _on_ball_touched(node: Node) -> void:
+	note_hit("bounces")
+	var group := _matched_group(node)
+	if group != "":
+		note_hit(group)
+		_pulse_hit(group)
 	var points := _points_for(node)
 	if points <= 0:
 		return
@@ -168,21 +302,24 @@ func _spawn_points_popup(world_position: Vector2, points: int) -> void:
 
 
 func _points_for(node: Node) -> int:
-	var points := _group_points(node)
-	if points > 0:
-		return points
+	return int(SCORE_RULES.points_per_group.get(_matched_group(node), 0))
+
+
+func _matched_group(node: Node) -> String:
+	var group := _node_group(node)
+	if group != "":
+		return group
 	var parent := node.get_parent()
 	if parent != null:
-		return _group_points(parent)
-	return 0
+		return _node_group(parent)
+	return ""
 
 
-func _group_points(node: Node) -> int:
+func _node_group(node: Node) -> String:
 	for group in node.get_groups():
-		var points := int(SCORE_RULES.points_per_group.get(group, 0))
-		if points > 0:
-			return points
-	return 0
+		if int(SCORE_RULES.points_per_group.get(group, 0)) > 0:
+			return group
+	return ""
 
 
 func _clear_balls() -> void:
@@ -227,10 +364,296 @@ func _update_picker(delta: float) -> void:
 	if direction != Vector2.ZERO:
 		_preview.global_position += direction.normalized() * PICKER_SPEED * delta
 	var weight := 1.0 - exp(-CAMERA_SPEED * delta)
-	_camera.position.x = lerpf(_camera.position.x, _preview.global_position.x, weight)
+	_camera.position.x = lerpf(_camera.position.x,
+			_preview.global_position.x + camera_offset.x, weight)
 	_camera.position.y = lerpf(_camera.position.y, _preview.global_position.y, weight)
 
 
 func _screen_center_world() -> Vector2:
 	var screen := get_viewport().get_visible_rect().size * 0.5
 	return get_canvas_transform().affine_inverse() * screen
+
+
+func _build_stats_panel() -> void:
+	_stats_panel = PanelContainer.new()
+	_stats_panel.name = "Stats Panel"
+	_stats_panel.visible = false
+	_stats_panel.position = Vector2(16.0, 56.0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.06, 0.09, 0.85)
+	style.content_margin_left = 14.0
+	style.content_margin_right = 14.0
+	style.content_margin_top = 10.0
+	style.content_margin_bottom = 10.0
+	style.corner_radius_top_left = 8
+	style.corner_radius_top_right = 8
+	style.corner_radius_bottom_left = 8
+	style.corner_radius_bottom_right = 8
+	_stats_panel.add_theme_stylebox_override("panel", style)
+	($UI as CanvasLayer).add_child(_stats_panel)
+
+	_stats_label = Label.new()
+	_stats_label.add_theme_font_size_override("font_size", 18)
+	_stats_label.add_theme_color_override("font_color", Color(0.93, 0.95, 0.98))
+	_stats_panel.add_child(_stats_label)
+
+
+func _schedule_stats() -> void:
+	if _stats_scheduled or _stats_showing or _run_stats.is_empty():
+		return
+	_stats_scheduled = true
+	_stats_timer = stats_delay
+	_stats_snapshot = _run_stats.duplicate()
+	_stats_score_snapshot = _run_score
+
+
+func _tick_stats(delta: float) -> void:
+	if _stats_timer <= 0.0:
+		return
+	_stats_timer -= delta
+	if _stats_timer > 0.0:
+		return
+	if _stats_showing:
+		_stats_panel.visible = false
+		_stats_showing = false
+	else:
+		_show_stats()
+
+
+func _show_stats() -> void:
+	var lines: Array[String] = ["РАУНД ЗАВЕРШЁН",
+			"Очки за раунд: %d" % _stats_score_snapshot,
+			"Уровень: %d  (XP %d/%d)" % [_level, _xp, _xp_next]]
+	for key in STAT_NAMES:
+		var count := int(_stats_snapshot.get(key, 0))
+		if count > 0:
+			lines.append("%s: %d" % [STAT_NAMES[key], count])
+	_stats_label.text = "\n".join(lines)
+	_stats_panel.visible = true
+	_stats_panel.position.x = -330.0
+	_stats_panel.modulate.a = 0.0
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(_stats_panel, "position:x", 16.0, 0.4) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_stats_panel, "modulate:a", 1.0, 0.25)
+	_stats_showing = true
+	_stats_scheduled = false
+	_stats_timer = stats_duration
+
+
+func _world_to_screen(world_position: Vector2) -> Vector2:
+	return get_canvas_transform() * world_position
+
+
+func _tick_ball_effects(delta: float) -> void:
+	var speed := _current_ball.linear_velocity.length()
+	_flame_cooldown = maxf(_flame_cooldown - delta, 0.0)
+	if _level >= FX_LEVEL_FLAME and speed - _prev_speed > FLAME_SPEED_JUMP \
+			and _flame_cooldown <= 0.0:
+		_flame_cooldown = 0.2
+		_fx.play_flame(_world_to_screen(_current_ball.global_position))
+	_prev_speed = speed
+	_update_trail(speed)
+
+
+func _build_trail() -> void:
+	_trail = Line2D.new()
+	_trail.name = "Ball Trail"
+	_trail.width = 13.0
+	_trail.joint_mode = Line2D.LINE_JOINT_ROUND
+	_trail.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	_trail.end_cap_mode = Line2D.LINE_CAP_ROUND
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 1.0])
+	gradient.colors = PackedColorArray([
+			Color(0.45, 0.85, 1.0, 0.0), Color(0.5, 0.9, 1.0, 0.55)])
+	_trail.gradient = gradient
+	add_child(_trail)
+
+
+func _update_trail(speed: float) -> void:
+	var ball_position := _current_ball.global_position
+	var count := _trail.get_point_count()
+	if count > 0 and ball_position.distance_to(
+			_trail.get_point_position(count - 1)) > 300.0:
+		_trail.clear_points()
+		count = 0
+	if speed >= TRAIL_MIN_SPEED:
+		_trail.add_point(ball_position)
+		while _trail.get_point_count() > TRAIL_LENGTH:
+			_trail.remove_point(0)
+	elif count > 0:
+		_trail.remove_point(0)
+		if speed < 60.0:
+			_trail.remove_point(0)
+
+
+func _pulse_hit(group: String) -> void:
+	if not is_instance_valid(_current_ball) or _spark_cooldown > 0.0:
+		return
+	_spark_cooldown = 0.12
+	var at := _world_to_screen(_current_ball.global_position)
+	_fx.play_sparks(at, SPARK_COLOR)
+	if _level >= FX_LEVEL_RING:
+		var color: Color = GROUP_COLORS.get(group, Color.WHITE)
+		_fx.play_shockwave(at, 26.0, color, 3.0)
+
+
+func _play_big_win(world_position: Vector2) -> void:
+	if _level < FX_LEVEL_BIG:
+		return
+	_fx.play_confetti()
+	_fx.play_star_rain(500)
+	var at := _world_to_screen(world_position)
+	_fx.play_shockwave(at, 190.0, Color(1.0, 0.85, 0.4), 9.0)
+	_fx.play_flash(Color(1.0, 0.92, 0.7), 0.3)
+	if _level >= FX_LEVEL_HITSTOP:
+		_hitstop(0.09)
+
+
+func _hitstop(duration: float) -> void:
+	if _hitstop_cooldown > 0.0:
+		return
+	_hitstop_cooldown = 0.8
+	Engine.time_scale = 0.08
+	var timer := get_tree().create_timer(duration, true, false, true)
+	timer.timeout.connect(func() -> void:
+		Engine.time_scale = 1.0)
+
+
+func _bump_combo(world_position: Vector2) -> void:
+	_combo += 1
+	_combo_timer = COMBO_WINDOW
+	if _combo >= COMBO_MIN and _level >= FX_LEVEL_COMBO:
+		_spawn_text_popup(world_position, "КОМБО x%d" % _combo,
+				Color(1.0, 0.7, 0.3), 40)
+
+
+func flash_text(world_position: Vector2, text: String) -> void:
+	_spawn_text_popup(world_position, text, Color(1.0, 0.88, 0.4), 54)
+
+
+func _spawn_text_popup(world_position: Vector2, text: String, color: Color,
+		font_size: int) -> void:
+	var label := Label.new()
+	label.text = text
+	label.size = Vector2(320.0, 72.0)
+	label.position = world_position + Vector2(0.0, -120.0) - label.size * 0.5
+	label.pivot_offset = label.size * 0.5
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
+	label.add_theme_constant_override("outline_size", 8)
+	label.scale = Vector2(1.6, 1.6)
+	add_child(label)
+	var target := label.position + Vector2(0.0, -110.0)
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(label, "scale", Vector2.ONE, 0.3) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position", target, 0.9) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.9) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(label.queue_free)
+
+
+func _tick_score_display(delta: float) -> void:
+	var target := float(_score)
+	if _score_shown >= target:
+		return
+	var step := maxf(1.0, (target - _score_shown) * 9.0 * delta)
+	_score_shown = minf(_score_shown + step, target)
+	_score_label.text = str(roundi(_score_shown))
+
+
+func _pulse_score_label() -> void:
+	_score_label.pivot_offset = _score_label.size * 0.5
+	if _score_tween != null and _score_tween.is_valid():
+		_score_tween.kill()
+	_score_label.scale = Vector2(1.3, 1.3)
+	_score_tween = create_tween()
+	_score_tween.tween_property(_score_label, "scale", Vector2.ONE, 0.25) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func play_teleport_effect(world_position: Vector2, _inward: bool) -> void:
+	_fx.play_sparks(_world_to_screen(world_position),
+			Color(0.72, 0.5, 1.0))
+
+
+func _add_xp(points: int) -> void:
+	_xp += points
+	if _xp < _xp_next:
+		return
+	_xp -= _xp_next
+	_level += 1
+	_xp_next += xp_growth
+	_pending_choices += 1
+	if not _choosing:
+		_show_choices()
+
+
+func _build_choice_panel() -> void:
+	_choice_panel = PanelContainer.new()
+	_choice_panel.name = "Choice Panel"
+	_choice_panel.visible = false
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.06, 0.07, 0.12, 0.94)
+	style.border_color = Color(0.4, 0.75, 1.0, 0.7)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 26.0
+	style.content_margin_right = 26.0
+	style.content_margin_top = 18.0
+	style.content_margin_bottom = 18.0
+	_choice_panel.add_theme_stylebox_override("panel", style)
+	($UI as CanvasLayer).add_child(_choice_panel)
+
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	_choice_panel.add_child(box)
+
+	_choice_title = Label.new()
+	_choice_title.text = "НОВЫЙ УРОВЕНЬ"
+	_choice_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_choice_title.add_theme_font_size_override("font_size", 26)
+	_choice_title.add_theme_color_override("font_color", Color(0.6, 0.9, 1.0))
+	box.add_child(_choice_title)
+
+	var hint := Label.new()
+	hint.text = "Варианты улучшений добавим позже — выбери любой"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 15)
+	hint.add_theme_color_override("font_color", Color(0.75, 0.78, 0.85))
+	box.add_child(hint)
+
+	for i in choice_count:
+		var button := Button.new()
+		button.text = "Вариант %d   [%d]" % [i + 1, i + 1]
+		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_font_size_override("font_size", 20)
+		button.pressed.connect(_on_choice.bind(i))
+		box.add_child(button)
+		_choice_buttons.append(button)
+
+
+func _show_choices() -> void:
+	if _choosing or _pending_choices <= 0:
+		return
+	_choosing = true
+	_choice_title.text = "НОВЫЙ УРОВЕНЬ %d" % _level
+	_choice_panel.visible = true
+	_choice_panel.reset_size()
+	_choice_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+
+
+func _on_choice(_index: int) -> void:
+	_pending_choices = maxi(_pending_choices - 1, 0)
+	_choosing = false
+	_choice_panel.visible = false
+	if _pending_choices > 0:
+		_show_choices()

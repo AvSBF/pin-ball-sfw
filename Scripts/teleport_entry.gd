@@ -20,11 +20,17 @@ func _on_body_entered(body: Node2D) -> void:
 	if _last_times.get(id, 0) > now:
 		return
 	_last_times[id] = now + int(cooldown * 1000.0)
+	var manager := get_tree().get_first_node_in_group("score_manager")
+	if manager != null:
+		manager.note_hit("teleport")
 	var ball := body as RigidBody2D
 	var target := exit.global_position
 	if exit.has_method("get_spawn_position"):
 		target = exit.get_spawn_position()
 	ball.global_position = target
+	if manager != null:
+		manager.play_teleport_effect(global_position, true)
+		manager.play_teleport_effect(target, false)
 	_pulse(self)
 	_pulse(exit)
 	teleported.emit(ball)
