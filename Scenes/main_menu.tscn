@@ -1,0 +1,205 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Shader" path="res://Shaders/menu_bg.gdshader" id="2_bg"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_normal.png" id="3_btn_normal"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_hover.png" id="4_btn_hover"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_pressed.png" id="5_btn_pressed"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_disabled.png" id="6_btn_disabled"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/logo.png" id="7_logo"]
+[ext_resource type="Texture2D" path="res://Sprites/bunny_girl.svg" id="8_bunny"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("3_btn_normal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("4_btn_hover")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("5_btn_pressed")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_disabled"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("6_btn_disabled")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_bg")
+
+[node name="Main Menu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Bg" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_bg")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Logo" type="TextureRect" parent="UI"]
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 648.0
+offset_bottom = 128.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_filter = 1
+texture = ExtResource("7_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buttons" type="VBoxContainer" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -388.0
+offset_right = 408.0
+offset_bottom = -84.0
+grow_horizontal = 1
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="Battle" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(360, 64)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/disabled = SubResource("StyleBoxTexture_disabled")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+text = "Битва с Bunny Girl"
+
+[node name="Play" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(360, 64)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/disabled = SubResource("StyleBoxTexture_disabled")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+text = "Играть"
+
+[node name="Effects" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(360, 64)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/disabled = SubResource("StyleBoxTexture_disabled")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+text = "Эффекты (превью)"
+
+[node name="Quit" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(360, 64)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/disabled = SubResource("StyleBoxTexture_disabled")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+text = "Выход"
+
+[node name="Hint" type="Label" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -68.0
+offset_right = 568.0
+offset_bottom = -40.0
+grow_horizontal = 1
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.62, 0.68, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "↑ ↓ — выбор      Enter — подтвердить      Esc — выход"
+
+[node name="Bunny" type="TextureRect" parent="UI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -300.0
+offset_right = -40.0
+offset_bottom = 300.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("8_bunny")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="UI/Buttons/Battle" to="." method="_open_battle"]
+[connection signal="pressed" from="UI/Buttons/Play" to="." method="_open_game"]
+[connection signal="pressed" from="UI/Buttons/Effects" to="." method="_open_debug"]
+[connection signal="pressed" from="UI/Buttons/Quit" to="." method="_quit_game"]

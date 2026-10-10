@@ -114,6 +114,8 @@ func _ready() -> void:
 	add_child(_fx)
 	_build_trail()
 	_xp_next = xp_base
+	if Battle.active:
+		_build_target_label()
 	_spawn_ball()
 
 
@@ -125,6 +127,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_picker()
 	elif key == KEY_R and not _picking:
 		_spawn_ball()
+	elif key == KEY_ESCAPE and not _picking:
+		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 
 func _physics_process(delta: float) -> void:
@@ -227,6 +231,7 @@ func award_points(points: int, world_position: Vector2) -> void:
 	_run_score += points
 	if points >= 25:
 		_spawn_points_popup(world_position, points)
+		Audio.play("coin")
 	_add_xp(points)
 	if _level >= FX_LEVEL_RAIN and _rain_cooldown <= 0.0:
 		_rain_cooldown = 0.8
@@ -253,6 +258,10 @@ func note_hit(kind: String) -> void:
 func _on_ball_touched(node: Node) -> void:
 	note_hit("bounces")
 	var group := _matched_group(node)
+	if group in ["bumper", "mini_bumper", "kicker", "lift"]:
+		Audio.play("bumper")
+	else:
+		Audio.play("hit")
 	if group != "":
 		note_hit(group)
 		_pulse_hit(group)
@@ -390,6 +399,23 @@ func _build_stats_panel() -> void:
 	_stats_panel.add_child(_stats_label)
 
 
+func _build_target_label() -> void:
+	var label := Label.new()
+	label.name = "Target"
+	label.text = "СТАВКА: %d" % Battle.target
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 30)
+	label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
+	label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
+	label.add_theme_constant_override("outline_size", 8)
+	($UI as CanvasLayer).add_child(label)
+	label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	label.offset_left = -320.0
+	label.offset_right = 320.0
+	label.offset_top = 10.0
+	label.offset_bottom = 54.0
+
+
 func _schedule_stats() -> void:
 	if _stats_scheduled or _stats_showing or _run_stats.is_empty():
 		return
@@ -408,6 +434,8 @@ func _tick_stats(delta: float) -> void:
 	if _stats_showing:
 		_stats_panel.visible = false
 		_stats_showing = false
+		if Battle.active:
+			get_tree().change_scene_to_file("res://Scenes/battle.tscn")
 	else:
 		_show_stats()
 
@@ -416,6 +444,10 @@ func _show_stats() -> void:
 	var lines: Array[String] = ["РАУНД ЗАВЕРШЁН",
 			"Очки за раунд: %d" % _stats_score_snapshot,
 			"Уровень: %d  (XP %d/%d)" % [_level, _xp, _xp_next]]
+	if Battle.active:
+		Battle.finish_round(_stats_score_snapshot)
+		lines.append("Ставка %d: %s" % [Battle.target,
+				"ВЫПОЛНЕНО" if _stats_score_snapshot >= Battle.target else "ПРОВАЛ"])
 	for key in STAT_NAMES:
 		var count := int(_stats_snapshot.get(key, 0))
 		if count > 0:
@@ -496,6 +528,7 @@ func _pulse_hit(group: String) -> void:
 func _play_big_win(world_position: Vector2) -> void:
 	if _level < FX_LEVEL_BIG:
 		return
+	Audio.play("win")
 	_fx.play_confetti()
 	_fx.play_star_rain(500)
 	var at := _world_to_screen(world_position)

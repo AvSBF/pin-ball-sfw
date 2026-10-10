@@ -10,9 +10,9 @@ script = ExtResource("2_game")
 [node name="FieldV2" parent="." unique_id=1054342840 instance=ExtResource("2_b6fju")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2008271742]
+physics_interpolation_mode = 2
 position = Vector2(0, -2185)
 zoom = Vector2(0.5, 0.5)
-physics_interpolation_mode = 2
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=280648844]
 
@@ -27,8 +27,8 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 text = "Пробел — флипперы (оба)   •   ← / → — по отдельности   •   R — новый мяч   •   T — выбрать точку спавна (WASD)"
 
-
-[node name="Score" type="Label" parent="UI"]
+[node name="Score" type="Label" parent="UI" unique_id=2062543390]
+anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -47,5 +47,5 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Events Controller" type="Node" parent="."]
+[node name="Events Controller" type="Node" parent="." unique_id=995625956]
 script = ExtResource("3_events")
