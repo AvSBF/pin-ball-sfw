@@ -7,7 +7,6 @@ var _button_tweens := {}
 
 
 func _ready() -> void:
-	_apply_pixel_font()
 	for child in ($UI/Buttons as VBoxContainer).get_children():
 		var button := child as Button
 		button.mouse_entered.connect(_set_button_hover.bind(button, true))
@@ -65,19 +64,3 @@ func _open_debug() -> void:
 
 func _quit_game() -> void:
 	get_tree().quit()
-
-
-func _apply_pixel_font() -> void:
-	var base := ThemeDB.fallback_font
-	if base == null:
-		return
-	var font: Font = base.duplicate() as Font
-	var file := font as FontFile
-	if file != null:
-		file.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-		file.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		file.fixed_size = 8
-		file.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_INTEGER_ONLY
-	($UI/Hint as Label).add_theme_font_override("font", font)
-	for child in ($UI/Buttons as VBoxContainer).get_children():
-		(child as Control).add_theme_font_override("font", font)

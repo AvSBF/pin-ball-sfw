@@ -2,18 +2,22 @@ extends Control
 
 const GAME_SCENE := "res://Scenes/game_scene.tscn"
 const MENU_SCENE := "res://Scenes/main_menu.tscn"
+const SPEECH := preload("res://Resources/welcome_speech.tres")
 const WIN_TARGET := 3
 const STEP_SMALL := 50
 const STEP_BIG := 100
 
-enum State { BUNNY_TURN, PLAYER_TURN, RESOLVING, FINISHED }
+enum State { SPEECH, BUNNY_TURN, PLAYER_TURN, RESOLVING, FINISHED }
 
 @onready var _score := $UI/Panel/Box/Score as Label
 @onready var _bubble := $UI/Panel/Box/Bubble as Label
+@onready var _hint := $UI/Panel/Box/Hint as Label
 @onready var _log := $UI/Log as Label
 @onready var _raise_small := $UI/Panel/Box/Buttons/RaiseSmall as Button
 @onready var _raise_big := $UI/Panel/Box/Buttons/RaiseBig as Button
 @onready var _challenge := $UI/Panel/Box/Buttons/Challenge as Button
+@onready var _next := $UI/Panel/Box/Buttons/Next as Button
+@onready var _skip := $UI/Panel/Box/Buttons/Skip as Button
 @onready var _overlay := $UI/Overlay as PanelContainer
 @onready var _overlay_title := $UI/Overlay/Box/Title as Label
 @onready var _overlay_text := $UI/Overlay/Box/Text as Label
@@ -23,28 +27,89 @@ var _last_bid := 0
 var _last_bidder := ""
 var _bunny_skill := 900.0
 var _lines: Array[String] = []
+var _speech_index := 0
+var _default_hint := ""
 
 
 func _ready() -> void:
-	_apply_pixel_font()
 	_raise_small.pressed.connect(_player_raise.bind(STEP_SMALL))
 	_raise_big.pressed.connect(_player_raise.bind(STEP_BIG))
 	_challenge.pressed.connect(_player_challenge)
+	_next.pressed.connect(_speech_next)
+	_skip.pressed.connect(_end_speech)
 	($UI/Overlay/Box/Buttons/Again as Button).pressed.connect(_restart)
 	($UI/Overlay/Box/Buttons/Menu as Button).pressed.connect(_to_menu)
+	_default_hint = _hint.text
 	if not Battle.active:
 		Battle.reset()
 	if Battle.round_done:
 		_apply_round_result()
-	else:
+	elif Battle.speech_shown:
 		_start_bidding()
+	else:
+		Battle.speech_shown = true
+		_start_speech()
 	_update_ui()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo \
-			and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	var key := (event as InputEventKey).physical_keycode
+	if _state == State.SPEECH:
+		if key == KEY_SPACE or key == KEY_ENTER:
+			_speech_next()
+		elif key == KEY_ESCAPE:
+			_end_speech()
+		return
+	if key == KEY_ESCAPE:
 		_to_menu()
+
+
+func _start_speech() -> void:
+	_state = State.SPEECH
+	_speech_index = 0
+	_raise_small.visible = false
+	_raise_big.visible = false
+	_challenge.visible = false
+	_next.visible = true
+	_skip.visible = true
+	_hint.text = "Пробел / Enter — далее      Esc — пропустить"
+	_show_speech_line()
+	_update_ui()
+
+
+func _show_speech_line() -> void:
+	var lines: Array = SPEECH.lines
+	if _speech_index >= lines.size():
+		_end_speech()
+		return
+	_set_bubble(String(lines[_speech_index]))
+
+
+func _set_bubble(text: String) -> void:
+	_bubble.text = text
+	Typewriter.reveal(_bubble, 0.3)
+
+
+func _speech_next() -> void:
+	if _state != State.SPEECH:
+		return
+	Audio.play("button")
+	_speech_index += 1
+	_show_speech_line()
+
+
+func _end_speech() -> void:
+	if _state != State.SPEECH:
+		return
+	_next.visible = false
+	_skip.visible = false
+	_raise_small.visible = true
+	_raise_big.visible = true
+	_challenge.visible = true
+	_hint.text = _default_hint
+	_start_bidding()
 
 
 func _start_bidding() -> void:
@@ -53,7 +118,7 @@ func _start_bidding() -> void:
 	_lines.clear()
 	_add_line("Bunny: «Ну что, сыграем? Проверим, кто тут игрок!»")
 	_state = State.BUNNY_TURN
-	_bubble.text = "Bunny думает..."
+	_set_bubble("Bunny думает...")
 	_update_ui()
 	_timer(0.9, _bunny_bid)
 
@@ -76,11 +141,11 @@ func _bid(who: String, amount: int) -> void:
 	_last_bidder = who
 	if who == "bunny":
 		_add_line("Bunny: «Я наберу %d очков!»" % amount)
-		_bubble.text = "Bunny: «Я наберу %d очков!»" % amount
+		_set_bubble("Bunny: «Я наберу %d очков!»" % amount)
 		_state = State.PLAYER_TURN
 	else:
 		_add_line("Ты: «Я наберу %d очков!»" % amount)
-		_bubble.text = "Ты: «Я наберу %d!»" % amount
+		_set_bubble("Ты: «Я наберу %d!»" % amount)
 		_state = State.BUNNY_TURN
 		_timer(1.0, _bunny_bid)
 	_update_ui()
@@ -109,10 +174,10 @@ func _do_challenge(challenger: String) -> void:
 	_state = State.RESOLVING
 	if challenger == "player":
 		_add_line("Ты: «ЛЖЁШЬ!»")
-		_bubble.text = "«ЛЖЁШЬ!»"
+		_set_bubble("«ЛЖЁШЬ!»")
 	else:
 		_add_line("Bunny: «ЛЖЁШЬ!»")
-		_bubble.text = "Bunny: «ЛЖЁШЬ!»"
+		_set_bubble("Bunny: «ЛЖЁШЬ!»")
 	_update_ui()
 	if challenged == "player":
 		_add_line("Ты должен набрать %d очков за раунд!" % _last_bid)
@@ -188,27 +253,3 @@ func _restart() -> void:
 
 func _to_menu() -> void:
 	get_tree().change_scene_to_file(MENU_SCENE)
-
-
-func _apply_pixel_font() -> void:
-	var base := ThemeDB.fallback_font
-	if base == null:
-		return
-	var font: Font = base.duplicate() as Font
-	var file := font as FontFile
-	if file != null:
-		file.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-		file.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		file.fixed_size = 8
-		file.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_INTEGER_ONLY
-	($UI/Panel/Box/Title as Label).add_theme_font_override("font", font)
-	($UI/Panel/Box/Score as Label).add_theme_font_override("font", font)
-	($UI/Panel/Box/Bubble as Label).add_theme_font_override("font", font)
-	($UI/Panel/Box/Hint as Label).add_theme_font_override("font", font)
-	_log.add_theme_font_override("font", font)
-	_overlay_title.add_theme_font_override("font", font)
-	_overlay_text.add_theme_font_override("font", font)
-	for child in ($UI/Panel/Box/Buttons as HBoxContainer).get_children():
-		(child as Control).add_theme_font_override("font", font)
-	for child in ($UI/Overlay/Box/Buttons as HBoxContainer).get_children():
-		(child as Control).add_theme_font_override("font", font)

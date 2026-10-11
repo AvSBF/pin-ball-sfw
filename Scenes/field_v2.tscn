@@ -1264,8 +1264,8 @@ position = Vector2(-552, -1256)
 rotation = 0.34906584
 
 [node name="Flipper4" parent="." unique_id=138291615 instance=ExtResource("14_2grtb")]
-position = Vector2(640, -848)
-rotation = 2.7925268
+position = Vector2(688, -848)
+rotation = 2.7925267
 flip_action = "ui_right"
 rest_angle = 160.0
 active_angle = 205.0

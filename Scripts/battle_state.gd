@@ -7,6 +7,7 @@ var target := 0
 var bettor := ""
 var round_done := false
 var round_earned := 0
+var speech_shown := false
 
 
 func reset() -> void:
@@ -17,6 +18,7 @@ func reset() -> void:
 	bettor = ""
 	round_done = false
 	round_earned = 0
+	speech_shown = false
 
 
 func finish_round(earned: int) -> void:
