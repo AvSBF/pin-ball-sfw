@@ -7,6 +7,11 @@ const SOUNDS := {
 	"bumper": preload("res://Audio/bumper.wav"),
 	"coin": preload("res://Audio/coin.wav"),
 	"win": preload("res://Audio/win.wav"),
+	"countdown": preload("res://Audio/countdown.wav"),
+	"heart_up": preload("res://Audio/heart_up.wav"),
+	"heart_down": preload("res://Audio/heart_down.wav"),
+	"challenge": preload("res://Audio/challenge.wav"),
+	"lose": preload("res://Audio/lose.wav"),
 }
 const VOLUMES := {
 	"button": -7.0,
@@ -15,6 +20,11 @@ const VOLUMES := {
 	"bumper": -5.0,
 	"coin": -8.0,
 	"win": -4.0,
+	"countdown": -6.0,
+	"heart_up": -8.0,
+	"heart_down": -6.0,
+	"challenge": -4.0,
+	"lose": -4.0,
 }
 const COOLDOWNS := {
 	"hit": 0.05,
@@ -22,6 +32,8 @@ const COOLDOWNS := {
 	"coin": 0.09,
 	"button": 0.05,
 	"hover": 0.06,
+	"countdown": 0.2,
+	"heart_up": 0.04,
 }
 const PITCH_RANGES := {
 	"button": [0.94, 1.08],
@@ -30,6 +42,11 @@ const PITCH_RANGES := {
 	"bumper": [0.9, 1.15],
 	"coin": [0.92, 1.12],
 	"win": [1.0, 1.0],
+	"countdown": [1.0, 1.0],
+	"heart_up": [0.96, 1.06],
+	"heart_down": [0.95, 1.05],
+	"challenge": [0.98, 1.04],
+	"lose": [1.0, 1.0],
 }
 
 var _players: Array[AudioStreamPlayer] = []

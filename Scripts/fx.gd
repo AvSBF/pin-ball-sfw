@@ -81,29 +81,44 @@ func _ready() -> void:
 
 
 func play_confetti() -> void:
+	_confetti.amount = _scaled(confetti_amount)
+	if _confetti.amount <= 0:
+		return
 	_reset_emitter(_confetti)
 
 
 func play_coin_rain(points: int) -> void:
-	_coins.amount = _points_to_amount(points)
+	_coins.amount = _scaled(_points_to_amount(points))
+	if _coins.amount <= 0:
+		return
 	_reset_emitter(_coins)
 
 
 func play_coin_burst(at: Vector2, points: int) -> void:
+	_coin_burst.amount = _scaled(_points_to_amount(points))
+	if _coin_burst.amount <= 0:
+		return
 	_coin_burst.position = at
-	_coin_burst.amount = _points_to_amount(points)
 	_coin_burst.restart()
 	_coin_burst.emitting = true
 
 
 func play_star_rain(points: int) -> void:
-	_stars_rain.amount = clampi(140 + points / 6, 140, 240)
+	_stars_rain.amount = _scaled(clampi(140 + points / 6, 140, 240))
+	if _stars_rain.amount <= 0:
+		return
 	_reset_emitter(_stars_rain)
 
 
 func play_heart_rain(points: int) -> void:
-	_hearts.amount = clampi(140 + points / 6, 140, 240)
+	_hearts.amount = _scaled(clampi(140 + points / 6, 140, 240))
+	if _hearts.amount <= 0:
+		return
 	_reset_emitter(_hearts)
+
+
+func _scaled(amount: int) -> int:
+	return maxi(int(float(amount) * Save.effects_scale), 0)
 
 
 func play_sparks(at: Vector2, color: Color) -> void:

@@ -124,7 +124,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 text = "Битва с Bunny Girl"
 
-[node name="Play" type="Button" parent="UI/Buttons"]
+[node name="Shop" type="Button" parent="UI/Buttons"]
 custom_minimum_size = Vector2(360, 64)
 texture_filter = 1
 theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
@@ -137,9 +137,9 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
-text = "Играть"
+text = "Магазин"
 
-[node name="Effects" type="Button" parent="UI/Buttons"]
+[node name="Settings" type="Button" parent="UI/Buttons"]
 custom_minimum_size = Vector2(360, 64)
 texture_filter = 1
 theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
@@ -152,7 +152,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
-text = "Эффекты (превью)"
+text = "Настройки"
 
 [node name="Quit" type="Button" parent="UI/Buttons"]
 custom_minimum_size = Vector2(360, 64)
@@ -200,6 +200,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [connection signal="pressed" from="UI/Buttons/Battle" to="." method="_open_battle"]
-[connection signal="pressed" from="UI/Buttons/Play" to="." method="_open_game"]
-[connection signal="pressed" from="UI/Buttons/Effects" to="." method="_open_debug"]
+[connection signal="pressed" from="UI/Buttons/Shop" to="." method="_open_shop"]
+[connection signal="pressed" from="UI/Buttons/Settings" to="." method="_open_settings"]
 [connection signal="pressed" from="UI/Buttons/Quit" to="." method="_quit_game"]

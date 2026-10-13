@@ -19,6 +19,8 @@ const HIT_COOLDOWN_MS := 150
 
 var _angle := 0.0
 var _hit_times := {}
+var auto_pressed := false
+var player_control := true
 
 
 func _ready() -> void:
@@ -27,7 +29,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var pressed := Input.is_action_pressed(flip_action) or Input.is_action_pressed(flip_action_alt)
+	var pressed := auto_pressed
+	if player_control:
+		pressed = pressed or Input.is_action_pressed(flip_action) \
+				or Input.is_action_pressed(flip_action_alt)
 	var target := active_angle if pressed else rest_angle
 	var speed := flip_speed if pressed else return_speed
 	var from_angle := _angle

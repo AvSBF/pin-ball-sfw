@@ -26,7 +26,154 @@ func _initialize() -> void:
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		print("button ", state, " err=", _generate_button(state))
 	print("logo err=", _generate_logo())
+	print("heart err=", _generate_heart())
+	print("card err=", _generate_card())
+	print("table err=", _generate_table())
 	quit()
+
+
+func _generate_card() -> Error:
+	var s := 50
+	var body := {}
+	for y in s:
+		for x in s:
+			var edge := x < 3 or y < 3 or x > s - 4 or y > s - 4
+			var color := Color(0.02, 0.02, 0.04)
+			if not edge:
+				color = Color(0.07, 0.09, 0.16)
+				if y < 7:
+					color = Color(0.13, 0.17, 0.28)
+				elif y > s - 8:
+					color = Color(0.04, 0.05, 0.1)
+			body[Vector2i(x, y)] = color
+	var image := Image.create_empty(s * SCALE, s * SCALE, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	var outline := Color(0.02, 0.02, 0.04)
+	for x in s:
+		for y in s:
+			var here := body.has(Vector2i(x, y))
+			var near := false
+			if not here:
+				for ox in range(-1, 2):
+					for oy in range(-1, 2):
+						if body.has(Vector2i(x + ox, y + oy)):
+							near = true
+							break
+					if near:
+						break
+			var color := Color(0, 0, 0, 0)
+			if here:
+				color = body[Vector2i(x, y)]
+			elif near:
+				color = outline
+			if color.a <= 0.0:
+				continue
+			for py in SCALE:
+				for px in SCALE:
+					image.set_pixel(x * SCALE + px, y * SCALE + py, color)
+	return image.save_png("%s/card.png" % OUT_DIR)
+
+
+func _generate_table() -> Error:
+	var w := 180
+	var h := 108
+	var top_face := {}
+	var front_face := {}
+	for y in h:
+		for x in w:
+			if y < 48:
+				var t := float(y) / 47.0
+				var left := lerpf(30.0, 6.0, t)
+				var right := lerpf(150.0, 174.0, t)
+				if float(x) >= left and float(x) <= right:
+					var shade := 1.0 - t * 0.25
+					var color := Color(0.1 * shade, 0.18 * shade, 0.3 * shade)
+					if y <= 1:
+						color = Color(0.16, 0.28, 0.44)
+					elif y >= 46:
+						color = Color(0.05, 0.08, 0.15)
+					top_face[Vector2i(x, y)] = color
+			elif x >= 6 and x <= 174:
+				var shade := 1.0 - float(y - 48) / 60.0 * 0.35
+				var color := Color(0.06 * shade, 0.09 * shade, 0.17 * shade)
+				if y == 48:
+					color = Color(0.02, 0.03, 0.06)
+				front_face[Vector2i(x, y)] = color
+	var image := Image.create_empty(w * SCALE, h * SCALE, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	var outline := Color(0.02, 0.02, 0.04)
+	for x in w:
+		for y in h:
+			var here := top_face.has(Vector2i(x, y)) or front_face.has(Vector2i(x, y))
+			var near := false
+			if not here:
+				for ox in range(-1, 2):
+					for oy in range(-1, 2):
+						if top_face.has(Vector2i(x + ox, y + oy)) \
+								or front_face.has(Vector2i(x + ox, y + oy)):
+							near = true
+							break
+					if near:
+						break
+			var color := Color(0, 0, 0, 0)
+			if top_face.has(Vector2i(x, y)):
+				color = top_face[Vector2i(x, y)]
+			elif front_face.has(Vector2i(x, y)):
+				color = front_face[Vector2i(x, y)]
+			elif near:
+				color = outline
+			if color.a <= 0.0:
+				continue
+			for py in SCALE:
+				for px in SCALE:
+					image.set_pixel(x * SCALE + px, y * SCALE + py, color)
+	return image.save_png("%s/table.png" % OUT_DIR)
+
+
+func _generate_heart() -> Error:
+	var w := 16
+	var h := 14
+	var body := {}
+	for y in h:
+		for x in w:
+			var nx := (float(x) + 0.5 - float(w) * 0.5) * 2.5 / float(w)
+			var ny := 1.32 - (float(y) + 0.5) * 2.7 / float(h)
+			var value := pow(nx * nx + ny * ny - 1.0, 3.0) \
+					- nx * nx * ny * ny * ny
+			if value > 0.0:
+				continue
+			var color := Color(0.85, 0.2, 0.25)
+			if nx > 0.35 or ny < -0.5:
+				color = Color(0.6, 0.1, 0.16)
+			elif nx < -0.3 and ny > 0.1:
+				color = Color(1.0, 0.5, 0.55)
+			body[Vector2i(x, y)] = color
+	var image := Image.create_empty(w * SCALE, h * SCALE, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	var outline := Color(0.04, 0.02, 0.03)
+	for x in w:
+		for y in h:
+			var here := body.has(Vector2i(x, y))
+			var near := false
+			if not here:
+				for ox in range(-1, 2):
+					for oy in range(-1, 2):
+						if body.has(Vector2i(x + ox, y + oy)):
+							near = true
+							break
+					if near:
+						break
+			var color := Color(0, 0, 0, 0)
+			if here:
+				color = body[Vector2i(x, y)]
+			elif near:
+				color = outline
+			if color.a <= 0.0:
+				continue
+			for py in SCALE:
+				for px in SCALE:
+					image.set_pixel(x * SCALE + px, y * SCALE + py, color)
+	return image.save_png("%s/heart.png" % OUT_DIR)
 
 
 func _button_palette(state: String) -> Dictionary:

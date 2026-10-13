@@ -1,0 +1,213 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://Scripts/shop.gd" id="1_shop"]
+[ext_resource type="Shader" path="res://Shaders/menu_bg.gdshader" id="2_bg"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_normal.png" id="3_btn_normal"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_hover.png" id="4_btn_hover"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/button_pressed.png" id="5_btn_pressed"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_btn_normal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+texture = ExtResource("4_btn_hover")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+texture = ExtResource("5_btn_pressed")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.06, 0.11, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.65, 0.95, 0.7)
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.07, 0.09, 0.16, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.4, 0.6, 0.6)
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_bg")
+
+[node name="Shop" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+
+[node name="Bg" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_bg")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Panel" type="PanelContainer" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -290.0
+offset_right = 380.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Box" type="VBoxContainer" parent="UI/Panel"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="UI/Panel/Box"]
+theme_override_colors/font_color = Color(0.6, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "МАГАЗИН"
+horizontal_alignment = 1
+
+[node name="Coins" type="Label" parent="UI/Panel/Box"]
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "Монет: 0"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="UI/Panel/Box"]
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="Slot1" type="PanelContainer" parent="UI/Panel/Box/Grid"]
+custom_minimum_size = Vector2(180, 140)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Mark" type="Label" parent="UI/Panel/Box/Grid/Slot1"]
+theme_override_colors/font_color = Color(0.45, 0.55, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="UI/Panel/Box/Grid"]
+custom_minimum_size = Vector2(180, 140)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Mark" type="Label" parent="UI/Panel/Box/Grid/Slot2"]
+theme_override_colors/font_color = Color(0.45, 0.55, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="UI/Panel/Box/Grid"]
+custom_minimum_size = Vector2(180, 140)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Mark" type="Label" parent="UI/Panel/Box/Grid/Slot3"]
+theme_override_colors/font_color = Color(0.45, 0.55, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot4" type="PanelContainer" parent="UI/Panel/Box/Grid"]
+custom_minimum_size = Vector2(180, 140)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Mark" type="Label" parent="UI/Panel/Box/Grid/Slot4"]
+theme_override_colors/font_color = Color(0.45, 0.55, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot5" type="PanelContainer" parent="UI/Panel/Box/Grid"]
+custom_minimum_size = Vector2(180, 140)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Mark" type="Label" parent="UI/Panel/Box/Grid/Slot5"]
+theme_override_colors/font_color = Color(0.45, 0.55, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot6" type="PanelContainer" parent="UI/Panel/Box/Grid"]
+custom_minimum_size = Vector2(180, 140)
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Mark" type="Label" parent="UI/Panel/Box/Grid/Slot6"]
+theme_override_colors/font_color = Color(0.45, 0.55, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="UI/Panel/Box"]
+theme_override_colors/font_color = Color(0.62, 0.68, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+text = "Артефакты появятся позже: они будут давать бонус или дебафф тебе или Bunny, а также усложнять игру оппоненту."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="UI/Panel/Box"]
+custom_minimum_size = Vector2(0, 56)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+text = "Назад"

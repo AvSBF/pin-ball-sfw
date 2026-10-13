@@ -6,18 +6,33 @@ signal bonus(multiplier: int)
 @export var base_points := 250
 @export var cooldown := 1.5
 
+const LINGER_PARK_TIME := 1.2
+
 @onready var _label := $Label as Label
 
 var _cooldown := 0.0
+var _linger := 0.0
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 	_label.text = "x%d" % multiplier
 
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	for body in get_overlapping_bodies():
+		if not (body is RigidBody2D) or (body as RigidBody2D).sleeping:
+			continue
+		_linger += delta
+		if _linger >= LINGER_PARK_TIME:
+			_linger = 0.0
+			(body as RigidBody2D).sleeping = true
+
+
+func _on_body_exited(_body: Node2D) -> void:
+	_linger = 0.0
 
 
 func _on_body_entered(body: Node2D) -> void:

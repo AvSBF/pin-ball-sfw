@@ -14,7 +14,7 @@ func _ready() -> void:
 		button.focus_entered.connect(_set_button_hover.bind(button, true))
 		button.focus_exited.connect(_set_button_hover.bind(button, false))
 		button.pressed.connect(_play_button_click)
-	($UI/Buttons/Play as Button).grab_focus()
+	($UI/Buttons/Battle as Button).grab_focus()
 	var logo := $UI/Logo as TextureRect
 	var tween := create_tween().set_loops()
 	tween.tween_property(logo, "modulate", Color(0.82, 0.9, 1.0), 1.8) \
@@ -49,17 +49,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _open_battle() -> void:
 	Battle.reset()
-	get_tree().change_scene_to_file("res://Scenes/battle.tscn")
+	Transitions.change_scene("res://Scenes/battle.tscn")
 
 
-func _open_game() -> void:
-	Battle.active = false
-	get_tree().change_scene_to_file("res://Scenes/game_scene.tscn")
+func _open_shop() -> void:
+	Transitions.change_scene("res://Scenes/shop.tscn")
 
 
-func _open_debug() -> void:
-	Battle.active = false
-	get_tree().change_scene_to_file("res://Scenes/debug_fx.tscn")
+func _open_settings() -> void:
+	Transitions.change_scene("res://Scenes/settings.tscn")
 
 
 func _quit_game() -> void:

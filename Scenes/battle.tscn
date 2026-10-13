@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://Scripts/battle.gd" id="1_battle"]
 [ext_resource type="Shader" path="res://Shaders/menu_bg.gdshader" id="2_bg"]
@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" path="res://Sprites/ui/button_pressed.png" id="5_btn_pressed"]
 [ext_resource type="Texture2D" path="res://Sprites/ui/button_disabled.png" id="6_btn_disabled"]
 [ext_resource type="Texture2D" path="res://Sprites/bunny_girl.svg" id="7_bunny"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/heart.png" id="8_heart"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/card.png" id="9_card"]
+[ext_resource type="Texture2D" path="res://Sprites/ui/table.png" id="10_table"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
 content_margin_left = 18.0
@@ -61,16 +64,16 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.05, 0.06, 0.11, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.35, 0.65, 0.95, 0.6)
-content_margin_left = 18.0
-content_margin_top = 14.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
+bg_color = Color(0.05, 0.06, 0.11, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.65, 0.95, 0.7)
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
 shader = ExtResource("2_bg")
@@ -111,48 +114,127 @@ texture = ExtResource("7_bunny")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Panel" type="PanelContainer" parent="UI"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
+[node name="Table" type="TextureRect" parent="UI"]
+offset_left = 300.0
+offset_top = 230.0
+offset_right = 1020.0
+offset_bottom = 662.0
+texture_filter = 1
+texture = ExtResource("10_table")
+
+[node name="BunnyCard" type="TextureRect" parent="UI"]
 offset_left = 48.0
-offset_top = -440.0
-offset_right = 668.0
-offset_bottom = -120.0
-grow_horizontal = 1
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+offset_top = 24.0
+offset_right = 248.0
+offset_bottom = 224.0
+texture_filter = 1
+texture = ExtResource("9_card")
 
-[node name="Box" type="VBoxContainer" parent="UI/Panel"]
-theme_override_constants/separation = 10
+[node name="Heart" type="TextureRect" parent="UI/BunnyCard"]
+offset_left = 30.0
+offset_top = 74.0
+offset_right = 94.0
+offset_bottom = 130.0
+texture_filter = 1
+texture = ExtResource("8_heart")
 
-[node name="Title" type="Label" parent="UI/Panel/Box"]
-theme_override_colors/font_color = Color(0.6, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 26
-text = "БИТВА С BUNNY GIRL"
+[node name="Count" type="Label" parent="UI/BunnyCard"]
+offset_left = 108.0
+offset_top = 58.0
+offset_right = 190.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.9, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.05, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 46
+text = "0"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Score" type="Label" parent="UI/Panel/Box"]
-theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "Ты 0 : 0 Bunny"
-horizontal_alignment = 1
-
-[node name="Bubble" type="Label" parent="UI/Panel/Box"]
-custom_minimum_size = Vector2(0, 96)
-theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+[node name="Name" type="Label" parent="UI/BunnyCard"]
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 192.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.65, 0.8, 1)
 theme_override_font_sizes/font_size = 18
+text = "BUNNY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerCard" type="TextureRect" parent="UI"]
+offset_left = 48.0
+offset_top = 424.0
+offset_right = 248.0
+offset_bottom = 624.0
+texture_filter = 1
+texture = ExtResource("9_card")
+
+[node name="Heart" type="TextureRect" parent="UI/PlayerCard"]
+offset_left = 30.0
+offset_top = 74.0
+offset_right = 94.0
+offset_bottom = 130.0
+texture_filter = 1
+texture = ExtResource("8_heart")
+
+[node name="Count" type="Label" parent="UI/PlayerCard"]
+offset_left = 108.0
+offset_top = 58.0
+offset_right = 190.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.9, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.05, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 46
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="UI/PlayerCard"]
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 192.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "ТЫ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BidCaption" type="Label" parent="UI"]
+offset_left = 460.0
+offset_top = 264.0
+offset_right = 860.0
+offset_bottom = 294.0
+theme_override_colors/font_color = Color(0.55, 0.62, 0.75, 1)
+theme_override_font_sizes/font_size = 16
+text = "СТАВКА"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bubble" type="Label" parent="UI"]
+offset_left = 410.0
+offset_top = 298.0
+offset_right = 910.0
+offset_bottom = 414.0
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_font_sizes/font_size = 22
 text = "..."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="UI/Panel/Box"]
+[node name="Buttons" type="HBoxContainer" parent="UI"]
+offset_left = 330.0
+offset_top = 468.0
+offset_right = 1010.0
+offset_bottom = 520.0
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="RaiseSmall" type="Button" parent="UI/Panel/Box/Buttons"]
-custom_minimum_size = Vector2(140, 52)
+[node name="RaiseSmall" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(130, 52)
 texture_filter = 1
 theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -163,10 +245,10 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
-text = "+50"
+text = "+250"
 
-[node name="RaiseBig" type="Button" parent="UI/Panel/Box/Buttons"]
-custom_minimum_size = Vector2(140, 52)
+[node name="RaiseBig" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(130, 52)
 texture_filter = 1
 theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -177,10 +259,10 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
-text = "+100"
+text = "+500"
 
-[node name="Challenge" type="Button" parent="UI/Panel/Box/Buttons"]
-custom_minimum_size = Vector2(180, 52)
+[node name="Challenge" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(170, 52)
 texture_filter = 1
 theme_override_colors/font_color = Color(1, 0.75, 0.6, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -193,7 +275,21 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 text = "ЛЖЁШЬ!"
 
-[node name="Next" type="Button" parent="UI/Panel/Box/Buttons"]
+[node name="TypeBid" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(190, 52)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.7, 1, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/disabled = SubResource("StyleBoxTexture_disabled")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+text = "Своя ставка"
+
+[node name="Next" type="Button" parent="UI/Buttons"]
 visible = false
 custom_minimum_size = Vector2(170, 52)
 texture_filter = 1
@@ -207,7 +303,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 text = "Далее"
 
-[node name="Skip" type="Button" parent="UI/Panel/Box/Buttons"]
+[node name="Skip" type="Button" parent="UI/Buttons"]
 visible = false
 custom_minimum_size = Vector2(170, 52)
 texture_filter = 1
@@ -221,23 +317,22 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 text = "Пропустить"
 
-[node name="Hint" type="Label" parent="UI/Panel/Box"]
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 380.0
+offset_top = 580.0
+offset_right = 940.0
+offset_bottom = 642.0
 theme_override_colors/font_color = Color(0.62, 0.68, 0.78, 1)
-theme_override_font_sizes/font_size = 13
-text = "Поднимай свою ставку или кричи «Лжёшь!». Кто последний поставил — тот доказывает в пинболе. Первый до 3 побед."
+theme_override_font_sizes/font_size = 14
+text = "Поднимай ставку кнопками или впиши свою цифрами, либо кричи «Лжёшь!». Кто последний поставил — тот доказывает в пинболе. Забери все сердца Bunny!"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Log" type="Label" parent="UI"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 48.0
-offset_top = -110.0
-offset_right = 668.0
-offset_bottom = -16.0
-grow_horizontal = 1
-grow_vertical = 0
+offset_left = 280.0
+offset_top = 40.0
+offset_right = 780.0
+offset_bottom = 200.0
 theme_override_colors/font_color = Color(0.72, 0.78, 0.88, 1)
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
@@ -258,7 +353,7 @@ horizontal_alignment = 1
 [node name="Text" type="Label" parent="UI/Overlay/Box"]
 theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
 theme_override_font_sizes/font_size = 20
-text = "Ты 3 : 0 Bunny"
+text = "Сердца — ты 3 : 3 Bunny"
 horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="UI/Overlay/Box"]

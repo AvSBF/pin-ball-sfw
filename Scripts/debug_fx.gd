@@ -47,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key == KEY_SPACE or key == KEY_ENTER:
 		_play_current()
 	elif key == KEY_ESCAPE:
-		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+		Transitions.change_scene("res://Scenes/main_menu.tscn")
 
 
 func _play_current() -> void:

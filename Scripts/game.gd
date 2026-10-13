@@ -3,6 +3,12 @@ extends Node2D
 const BALL_SCENE := preload("res://Scenes/ball.tscn")
 const SCORE_RULES := preload("res://Resources/score_rules.tres")
 const FX_SCENE := preload("res://Scenes/fx.tscn")
+const FLIPPER_SCRIPT := preload("res://Scripts/flipper.gd")
+const PAUSE_SCRIPT := preload("res://Scripts/pause_menu.gd")
+const BTN_NORMAL := preload("res://Sprites/ui/button_normal.png")
+const BTN_HOVER := preload("res://Sprites/ui/button_hover.png")
+const BTN_PRESSED := preload("res://Sprites/ui/button_pressed.png")
+const BUNNY_SPEEDS := [0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
 const SPAWN_POSITION := Vector2(0, -3600)
 const SPAWN_SPREAD_MIN := 60.0
 const SPAWN_SPREAD_MAX := 220.0
@@ -89,6 +95,13 @@ var _stats_score_snapshot := 0
 var _stats_panel: PanelContainer
 var _stats_label: Label
 var _fx: Fx
+var _pause_menu: CanvasLayer
+var _speed_panel: PanelContainer
+var _speed_label: Label
+var _base_time_scale := 1.0
+var _flipper_nodes: Array = []
+var _flipper_press := {}
+var _flipper_cooldown := {}
 var _combo := 0
 var _combo_timer := 0.0
 var _score_shown := 0
@@ -110,12 +123,16 @@ func _ready() -> void:
 	add_to_group("score_manager")
 	_camera_y = _camera.position.y
 	_build_stats_panel()
+	_build_pause_menu()
 	_fx = FX_SCENE.instantiate() as Fx
 	add_child(_fx)
 	_build_trail()
 	_xp_next = xp_base
 	if Battle.active:
 		_build_target_label()
+		if Battle.round_owner == "bunny":
+			_setup_bunny_round()
+			_build_speed_panel()
 	_spawn_ball()
 
 
@@ -123,12 +140,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var key := (event as InputEventKey).physical_keycode
+	if key == KEY_ESCAPE and not _picking:
+		_toggle_pause()
+		return
+	if Battle.active and Battle.round_owner == "bunny":
+		return
 	if key == KEY_T:
 		_toggle_picker()
 	elif key == KEY_R and not _picking:
 		_spawn_ball()
-	elif key == KEY_ESCAPE and not _picking:
-		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 
 func _physics_process(delta: float) -> void:
@@ -141,6 +161,8 @@ func _physics_process(delta: float) -> void:
 	_prev_ball_position = _physics_ball_position
 	_physics_ball_position = _current_ball.global_position
 	_tick_ball_effects(delta)
+	if Battle.active and Battle.round_owner == "bunny":
+		_bunny_flipper_ai(delta)
 	if _current_ball.sleeping and not _stats_scheduled:
 		_schedule_stats()
 
@@ -258,9 +280,11 @@ func note_hit(kind: String) -> void:
 func _on_ball_touched(node: Node) -> void:
 	note_hit("bounces")
 	var group := _matched_group(node)
-	if group in ["bumper", "mini_bumper", "kicker", "lift"]:
+	if group in ["bumper", "mini_bumper"]:
 		Audio.play("bumper")
-	else:
+	elif _node_has_group(node, "score_bins"):
+		Audio.play("coin")
+	elif _node_has_group(node, "teleport"):
 		Audio.play("hit")
 	if group != "":
 		note_hit(group)
@@ -321,6 +345,13 @@ func _node_group(node: Node) -> String:
 		if int(SCORE_RULES.points_per_group.get(group, 0)) > 0:
 			return group
 	return ""
+
+
+func _node_has_group(node: Node, name: String) -> bool:
+	if node.is_in_group(name):
+		return true
+	var parent := node.get_parent()
+	return parent != null and parent.is_in_group(name)
 
 
 func _clear_balls() -> void:
@@ -402,18 +433,212 @@ func _build_stats_panel() -> void:
 func _build_target_label() -> void:
 	var label := Label.new()
 	label.name = "Target"
-	label.text = "СТАВКА: %d" % Battle.target
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 30)
-	label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 	label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
 	label.add_theme_constant_override("outline_size", 8)
+	if Battle.round_owner == "bunny":
+		label.text = "BUNNY ИГРАЕТ — СТАВКА: %d" % Battle.target
+		label.add_theme_color_override("font_color", Color(1.0, 0.55, 0.7))
+	else:
+		label.text = "СТАВКА: %d" % Battle.target
+		label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 	($UI as CanvasLayer).add_child(label)
 	label.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	label.offset_left = -320.0
 	label.offset_right = 320.0
 	label.offset_top = 10.0
 	label.offset_bottom = 54.0
+
+
+func _find_flippers() -> Array:
+	var flippers := []
+	for node in find_children("*", "AnimatableBody2D", true):
+		if node.get_script() == FLIPPER_SCRIPT:
+			flippers.append(node)
+	return flippers
+
+
+func _setup_bunny_round() -> void:
+	_flipper_nodes = _find_flippers()
+	for flipper in _flipper_nodes:
+		flipper.set("player_control", false)
+
+
+func _bunny_flipper_ai(delta: float) -> void:
+	if _flipper_nodes.is_empty():
+		return
+	for flipper in _flipper_nodes:
+		if not is_instance_valid(flipper):
+			continue
+		var press: float = _flipper_press.get(flipper, 0.0)
+		var cooldown: float = _flipper_cooldown.get(flipper, 0.0)
+		if press > 0.0:
+			press -= delta
+			flipper.set("auto_pressed", true)
+			_flipper_press[flipper] = press
+			if press <= 0.0:
+				flipper.set("auto_pressed", false)
+				_flipper_cooldown[flipper] = 0.4
+			continue
+		cooldown = maxf(cooldown - delta, 0.0)
+		_flipper_cooldown[flipper] = cooldown
+		if cooldown > 0.0 or not is_instance_valid(_current_ball):
+			continue
+		var pivot := (flipper as Node2D).global_position
+		if _current_ball.global_position.distance_to(pivot) < 420.0:
+			_flipper_press[flipper] = 0.25
+
+
+func _build_pause_menu() -> void:
+	_pause_menu = PAUSE_SCRIPT.new() as CanvasLayer
+	_pause_menu.name = "Pause Menu"
+	add_child(_pause_menu)
+	_pause_menu.visible = false
+	_pause_menu.connect("resume_pressed", _resume_game)
+	var panel := PanelContainer.new()
+	panel.name = "Panel"
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.06, 0.11, 0.95)
+	style.border_color = Color(0.4, 0.75, 1.0, 0.7)
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(0)
+	style.content_margin_left = 26.0
+	style.content_margin_right = 26.0
+	style.content_margin_top = 20.0
+	style.content_margin_bottom = 20.0
+	panel.add_theme_stylebox_override("panel", style)
+	_pause_menu.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = "ПАУЗА"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_color_override("font_color", Color(0.7, 0.9, 1.0))
+	box.add_child(title)
+	var resume := _make_pause_button("Продолжить")
+	resume.pressed.connect(_resume_game)
+	box.add_child(resume)
+	var menu := _make_pause_button("В меню")
+	menu.pressed.connect(_quit_to_menu)
+	box.add_child(menu)
+	panel.reset_size()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+
+
+func _make_pause_button(text: String) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(280.0, 56.0)
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_font_size_override("font_size", 22)
+	button.add_theme_color_override("font_color", Color(0.85, 0.92, 1.0))
+	button.add_theme_stylebox_override("normal", _pause_button_style(BTN_NORMAL))
+	button.add_theme_stylebox_override("hover", _pause_button_style(BTN_HOVER))
+	button.add_theme_stylebox_override("focus", _pause_button_style(BTN_HOVER))
+	button.add_theme_stylebox_override("pressed", _pause_button_style(BTN_PRESSED))
+	button.add_theme_stylebox_override("hover_pressed", _pause_button_style(BTN_PRESSED))
+	return button
+
+
+func _pause_button_style(texture: Texture2D) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.texture_margin_left = 12.0
+	style.texture_margin_top = 12.0
+	style.texture_margin_right = 12.0
+	style.texture_margin_bottom = 12.0
+	style.axis_stretch_horizontal = 1
+	style.axis_stretch_vertical = 1
+	style.content_margin_left = 18.0
+	style.content_margin_right = 18.0
+	style.content_margin_top = 10.0
+	style.content_margin_bottom = 10.0
+	return style
+
+
+func _toggle_pause() -> void:
+	if get_tree().paused:
+		_resume_game()
+		return
+	get_tree().paused = true
+	_pause_menu.visible = true
+
+
+func _resume_game() -> void:
+	get_tree().paused = false
+	_pause_menu.visible = false
+
+
+func _quit_to_menu() -> void:
+	get_tree().paused = false
+	Transitions.change_scene("res://Scenes/main_menu.tscn")
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+func _build_speed_panel() -> void:
+	_speed_panel = PanelContainer.new()
+	_speed_panel.name = "Speed Panel"
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.06, 0.11, 0.9)
+	style.border_color = Color(1.0, 0.6, 0.75, 0.6)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(0)
+	style.content_margin_left = 16.0
+	style.content_margin_right = 16.0
+	style.content_margin_top = 10.0
+	style.content_margin_bottom = 10.0
+	_speed_panel.add_theme_stylebox_override("panel", style)
+	($UI as CanvasLayer).add_child(_speed_panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_speed_panel.add_child(box)
+	var title := Label.new()
+	title.text = "Скорость игры Bunny"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_color_override("font_color", Color(1.0, 0.75, 0.85))
+	box.add_child(title)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
+	var slider := HSlider.new()
+	slider.min_value = 0.0
+	slider.max_value = float(BUNNY_SPEEDS.size() - 1)
+	slider.step = 1.0
+	slider.value = 2.0
+	slider.custom_minimum_size = Vector2(280.0, 24.0)
+	slider.value_changed.connect(_on_speed_changed)
+	row.add_child(slider)
+	_speed_label = Label.new()
+	_speed_label.text = "x1"
+	_speed_label.add_theme_font_size_override("font_size", 18)
+	_speed_label.add_theme_color_override("font_color", Color(0.85, 0.92, 1.0))
+	row.add_child(_speed_label)
+	_speed_panel.reset_size()
+	_speed_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_speed_panel.offset_left = -240.0
+	_speed_panel.offset_right = 240.0
+	_speed_panel.offset_top = -110.0
+	_speed_panel.offset_bottom = -16.0
+
+
+func _on_speed_changed(value: float) -> void:
+	var index := clampi(int(round(value)), 0, BUNNY_SPEEDS.size() - 1)
+	_base_time_scale = BUNNY_SPEEDS[index]
+	Engine.time_scale = _base_time_scale
+	_speed_label.text = "x%s" % _format_speed(_base_time_scale)
+
+
+func _format_speed(speed: float) -> String:
+	if speed == floorf(speed):
+		return str(int(speed))
+	return str(speed)
 
 
 func _schedule_stats() -> void:
@@ -435,7 +660,7 @@ func _tick_stats(delta: float) -> void:
 		_stats_panel.visible = false
 		_stats_showing = false
 		if Battle.active:
-			get_tree().change_scene_to_file("res://Scenes/battle.tscn")
+			Transitions.change_scene("res://Scenes/battle.tscn")
 	else:
 		_show_stats()
 
@@ -444,8 +669,11 @@ func _show_stats() -> void:
 	var lines: Array[String] = ["РАУНД ЗАВЕРШЁН",
 			"Очки за раунд: %d" % _stats_score_snapshot,
 			"Уровень: %d  (XP %d/%d)" % [_level, _xp, _xp_next]]
+	var coins_earned := _stats_score_snapshot / 100
+	Save.add_coins(coins_earned)
+	lines.append("Монеты: +%d  (всего %d)" % [coins_earned, Save.coins])
 	if Battle.active:
-		Battle.finish_round(_stats_score_snapshot)
+		Battle.finish_round(_stats_score_snapshot, Battle.round_owner)
 		lines.append("Ставка %d: %s" % [Battle.target,
 				"ВЫПОЛНЕНО" if _stats_score_snapshot >= Battle.target else "ПРОВАЛ"])
 	for key in STAT_NAMES:
@@ -545,7 +773,7 @@ func _hitstop(duration: float) -> void:
 	Engine.time_scale = 0.08
 	var timer := get_tree().create_timer(duration, true, false, true)
 	timer.timeout.connect(func() -> void:
-		Engine.time_scale = 1.0)
+		Engine.time_scale = _base_time_scale)
 
 
 func _bump_combo(world_position: Vector2) -> void:

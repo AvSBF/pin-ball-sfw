@@ -16,6 +16,7 @@ const PALETTE := {
 const DEFAULT_COLOR := Color(0.6, 0.75, 0.95)
 const RESPAWN_COLOR := Color(0.35, 0.95, 1.0)
 const BOX_FILL := 0.72
+const LINGER_PARK_TIME := 1.2
 
 @export var multiplier := 2:
 	set(value):
@@ -35,6 +36,7 @@ const BOX_FILL := 0.72
 
 var _cooldown := 0.0
 var _temporary := 0.0
+var _linger := 0.0
 
 
 func _ready() -> void:
@@ -50,6 +52,13 @@ func _physics_process(delta: float) -> void:
 		_temporary -= delta
 		if _temporary <= 0.0:
 			_despawn()
+	for body in get_overlapping_bodies():
+		if not (body is RigidBody2D) or (body as RigidBody2D).sleeping:
+			continue
+		_linger += delta
+		if _linger >= LINGER_PARK_TIME:
+			_linger = 0.0
+			(body as RigidBody2D).sleeping = true
 
 
 func temporary(lifetime: float) -> void:
@@ -85,6 +94,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_body_exited(body: Node2D) -> void:
+	_linger = 0.0
 	if dampen_bounce and body.has_method("reset_bounce"):
 		body.call("reset_bounce")
 

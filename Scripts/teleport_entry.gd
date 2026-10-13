@@ -9,6 +9,7 @@ var _last_times := {}
 
 
 func _ready() -> void:
+	add_to_group("teleport")
 	body_entered.connect(_on_body_entered)
 
 
